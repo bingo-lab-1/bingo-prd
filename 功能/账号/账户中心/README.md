@@ -9,7 +9,7 @@
 | Jira | 无 |
 | 玩家端入口 | 账户页 `/account`：底部导航栏的 **Account**；设置页 `/account/settings`：账户页的头像、名称和 **Settings**；奖励规则页 `/account/settings/rules`：设置页奖励横幅的 **Rules** |
 | 后台入口 | 无 |
-| 核对基线 | 2026-12-07；玩家端 feat/us-ui-dev@d72303c4；后端 main@7a0979b6 |
+| 核对基线 | 2026-12-07；玩家端 feat/us-ui-dev@d72303c4；后端 main@7a0979b6。安装 App 奖励（KAN-1370）于 2026-12-15 按玩家端 feat/kan-1370-home-screen-bonus@0fe012d2、后端 main@54b8a143 核对 |
 
 ## 目标
 
@@ -93,7 +93,7 @@
 功能入口和底部按钮的规则如下：
 
 - 功能入口依次为 **Record**（`/account/bet-records`）、**Statistics**（`/account/statistics`）和 **Settings**（`/account/settings`），前两个见[交易与投注记录](../../资金/交易与投注记录/README.md)。
-- 玩家有未领完的账号绑定奖励时，**Settings** 右侧显示礼物图标和“Get {amount}”，`{amount}` 为这些奖励的金额之和（R10）。
+- 玩家有未领完的账号绑定奖励时，**Settings** 右侧显示礼物图标和“Get {amount}”，`{amount}` 为这些奖励的金额之和；安装 App 奖励只在设置页显示它的设备上计入（R10）。
 - 底部按钮：正式账号为 **Log out**，游客账号为 **Switch account**，规则见[注册与登录](../注册与登录/README.md) R8、R9。
 
 ### R2 页头头像菜单
@@ -107,12 +107,13 @@
 
 ### R3 设置页
 
-设置页 `/account/settings` 按“ACCOUNT DETAILS”“SECURITY”“PREFERENCES”三个分区列出账号信息和安全设置，玩家点击一行打开对应的弹窗，或领取该行的奖励。
+设置页 `/account/settings` 按“ACCOUNT DETAILS”“SECURITY”“APP”“PREFERENCES”分区列出账号信息、安全设置和主屏幕 App，玩家点击一行打开对应的弹窗，或领取该行的奖励。
 
 页面规则如下：
 
 - 页头显示返回按钮和标题“Settings”。返回按钮从其他页面进入时返回上一页，直接打开时返回账户页 `/account`。页面不显示底部导航栏。
 - 有未领完的账号绑定奖励时，分区上方显示奖励横幅（R10）。
+- “APP”分区只有 **Home screen app** 一行，这一行显示时才出现（R10）。
 - “PREFERENCES”分区只对后台账号显示（R13）。
 - 玩家端还没有确定玩家账号时，各行的值显示占位，所有行都不能点击，不显示奖励横幅。
 - 没有玩家账号（游客账号创建失败）时，页面顶部显示 **Log in to manage your settings**，点击打开登录注册弹窗。此时 UID 和昵称显示“—”，点击 **Nickname**、**Phone** 或 **Login password** 行也打开登录注册弹窗。
@@ -127,6 +128,7 @@
 | **Email** | 见下方的邮箱行规则 | 见下方的邮箱行规则 |
 | **Phone** | 有手机号时显示国家码、后 4 位和验证状态，例如 `+1 ••• ••• 0123 · Verified` 或 `+1 ••• ••• 0123 · Unverified`；没有手机号时显示“Link”。手机号奖励可领取时，行右侧另有 **Claim**（R10） | 打开手机号弹窗（R5） |
 | **Login password** | 游客账号显示“Set”；正式账号显示“Change”，登录密码奖励可领取时显示“Claim” | “Set”打开设置密码弹窗（R9），“Change”打开修改密码弹窗（R8），“Claim”领取奖励（R10） |
+| **Home screen app** | 安装 App 奖励可领取时显示“Claim”；可获得且手机能安装网站时显示“Install”；这个 Android 浏览器装过 App、浏览器没有再次提供安装时不显示值 | “Claim”领取奖励，“Install”开始安装；装过 App 时不能点击（R10） |
 | **Language / 语言** | 当前语言的名称 | 打开语言弹窗（R13） |
 
 邮箱行按以下顺序决定显示内容：
@@ -366,28 +368,45 @@
 
 设置页显示玩家完成账号可得的奖励，玩家在对应的行上领取。奖励金额、资格、入账和打码要求见[账号绑定奖励](../../活动/账号绑定奖励/README.md)。
 
-奖励分为邮箱、手机号和登录密码三项。系统只返回启用的奖励项；账号绑定奖励停用，或账号当前不能领取奖励时，不返回任何奖励项。每项奖励的状态由系统判定，设置页按状态显示：
+奖励分为邮箱、手机号、登录密码和安装 App 四项。系统只返回启用的奖励项；账号绑定奖励停用，或账号当前不能领取奖励时，不返回任何奖励项。每项奖励的状态由系统判定，设置页按状态显示：
 
 | 状态 | 含义 | 设置页显示 |
 | --- | --- | --- |
-| 可领取 | 账号已有该项（有邮箱、手机号已验证、有登录密码），奖励还没领取 | 对应行显示“Claim”或 **Claim**（R3） |
+| 可领取 | 账号已有该项（有邮箱、手机号已验证、有登录密码、在主屏幕 App 里登录过），奖励还没领取 | 对应行显示“Claim”或 **Claim**（R3） |
 | 可获得 | 账号还没有该项，可以在设置页补上 | 对应行名下方显示“+{amount} bonus” |
 | 需先绑定邮箱 | 只用于登录密码：账号既没有邮箱也没有已验证的手机号，站点能发送邮件 | **Login password** 行名下方显示“+{amount} bonus · Link email first” |
 | 已领取、不可用 | 奖励已领过，或站点无法完成该项 | 不显示 |
 
 可领取、可获得和需先绑定邮箱三种状态的奖励为未领完的奖励。横幅的规则如下：
 
-- 有未领完的奖励时，设置页顶部显示礼物图标和“Complete your account to get up to {amount} bonus”，`{amount}` 为未领完的奖励金额之和；右侧 **Rules** 进入奖励规则页（R11）。
+- 有未领完的奖励时，设置页顶部显示礼物图标和“Complete the steps below to get up to {amount} bonus”，`{amount}` 为未领完的奖励金额之和；右侧 **Rules** 进入奖励规则页（R11）。
 - 账户页的 **Settings** 入口同时显示“Get {amount}”（R1）。
 - 奖励读取失败时，设置页不显示横幅和奖励行，其他功能照常。
 
+**Home screen app** 行只用于安装 App 奖励，按奖励状态和设备显示：
+
+| 状态 | 设备 | 显示 | 点击后 |
+| --- | --- | --- | --- |
+| 可领取 | 任何设备 | 行名下方“+{amount} bonus”，值“Claim” | 领取奖励 |
+| 可获得 | 手机上的浏览器，网站已配置名称和应用图标 | 行名下方“+{amount} bonus”，值“Install” | 开始安装，与安装 App 横幅的 **Install** 相同，见[安装 App](../../首页与内容/安装%20App/README.md) R12 |
+| 可获得 | 这个 Android 浏览器装过 App，浏览器没有再次提供安装 | 行名下方“+{amount} bonus · Open the app to claim”，没有值 | 不能点击 |
+| 可获得 | 电脑、iPad、套壳 App、装好的 App 里，或网站没有配置名称或应用图标 | 不显示这一行和“APP”分区 | 无 |
+| 已领取 | 任何设备 | 不显示这一行和“APP”分区 | 无 |
+
+这一行的其他规则如下：
+
+- 这一行不显示时，安装 App 奖励不计入横幅和账户页 **Settings** 入口的金额。
+- 玩家在这个 Android 浏览器里确认安装后，这一行立即改为“+{amount} bonus · Open the app to claim”。浏览器只对没有安装的 App 提供安装，所以玩家删掉 App、浏览器再次提供安装时，这一行改回“Install”，与安装页的判断相同（[安装 App](../../首页与内容/安装%20App/README.md) R7）。
+- iPhone 的 Safari 不能判断 App 是否已装，装好后这一行仍显示“Install”。
+- 玩家在装好的 App 里打开网站后，系统记下当前账号，这一项随即变为可领取，见[安装 App](../../首页与内容/安装%20App/README.md) R13。
+
 领取规则如下：
 
-- 玩家点击显示“Claim”的 **Email** 行或 **Login password** 行，或点击 **Phone** 行右侧的 **Claim**，系统发放该项奖励。
-- 领取期间，**Email** 行、**Login password** 行和 **Claim** 按钮都不可点击；**Phone** 行本身仍可打开手机号弹窗。
+- 玩家点击显示“Claim”的 **Email** 行、**Login password** 行或 **Home screen app** 行，或点击 **Phone** 行右侧的 **Claim**，系统发放该项奖励。
+- 领取期间，**Email** 行、**Login password** 行、**Home screen app** 行和 **Claim** 按钮都不可点击；**Phone** 行本身仍可打开手机号弹窗。
 - 领取成功后，弹窗标题为对应的行名，显示“Bonus claimed”、带正号的奖励金额（例如 `+$5.00`）、“Bonus added to your balance.”和 **Done**。钱包余额和奖励状态随即刷新。
 - 领取失败时弹出错误提示，奖励状态不变。
-- 绑定邮箱（R6）和游客账号设置密码（R9）成功后，玩家端自动领取对应的奖励。自动领取失败时弹出错误提示，绑定或设置的结果不受影响，行上仍可领取。验证手机号（R5）后不自动领取。
+- 绑定邮箱（R6）和游客账号设置密码（R9）成功后，玩家端自动领取对应的奖励。自动领取失败时弹出错误提示，绑定或设置的结果不受影响，行上仍可领取。验证手机号（R5）后和在 App 里登录后不自动领取。
 
 ### R11 奖励规则页
 
@@ -477,7 +496,7 @@
 | 设置读取失败 | 账号设置读取失败 | 设置页顶部显示“Unable to load your settings”和 **Retry** |
 | 奖励读取失败 | 账号绑定奖励读取失败 | 设置页不显示横幅和奖励行，账户页的 **Settings** 不显示奖励金额；规则页显示“Rules could not be loaded. Please retry.”和重试按钮 |
 | 没有奖励 | 系统没有返回任何奖励项 | 设置页不显示横幅和奖励行；规则页显示“No current offer is available.” |
-| 领取中 | 玩家点击 **Claim** 后等待结果 | **Email** 行、**Login password** 行和 **Claim** 按钮不可点击 |
+| 领取中 | 玩家点击 **Claim** 后等待结果 | **Email** 行、**Login password** 行、**Home screen app** 行和 **Claim** 按钮不可点击 |
 | 提交中 | 弹窗中的表单提交后等待结果 | 按钮显示加载状态，输入框不可操作 |
 | 表单校验不通过 | 提交时字段不符合要求 | 字段下方显示提示 |
 | 请求被拒绝 | 系统拒绝请求 | 昵称、登录密码、修改邮箱和领取奖励弹出错误提示；绑定邮箱的提示显示在输入框下方；手机号的提示显示在表单下方 |
@@ -518,21 +537,25 @@
 | 设置页顶部提示 | “Unable to load your settings” | 设置读取失败 |
 | 设置页顶部按钮 | “Retry” | 设置读取失败 |
 | 设置读取重试失败 | “Unable to save. Please try again.” | 重试失败，且系统没有返回原因 |
-| 奖励横幅 | “Complete your account to get up to {amount} bonus” | 有未领完的奖励 |
+| 奖励横幅 | “Complete the steps below to get up to {amount} bonus” | 有未领完的奖励 |
 | 奖励横幅链接 | “Rules” | 有未领完的奖励 |
 | 分区标题 | “ACCOUNT DETAILS”“SECURITY” | 始终 |
+| 分区标题 | “APP” | 显示 **Home screen app** 行 |
 | 分区标题 | “PREFERENCES” | 后台账号 |
 | 行名 | “UID”“Nickname”“Email”“Phone”“Login password” | 始终 |
 | 行名 | “Language / 语言” | 后台账号 |
+| 行名 | “Home screen app” | 安装 App 奖励可领取，或可获得且手机能安装网站 |
 | 行值 | “Link” | 没有手机号；或没有邮箱且站点能发送邮件 |
 | 行值 | “Verified”“Unverified” | 有手机号，接在掩码号码和“ · ”之后 |
 | 行值 | “Set” | 游客账号的 **Login password** 行 |
 | 行值 | “Change” | 正式账号的 **Login password** 行 |
-| 行值 | “Claim” | **Email** 或 **Login password** 行的奖励可领取 |
+| 行值 | “Claim” | **Email**、**Login password** 或 **Home screen app** 行的奖励可领取 |
+| 行值 | “Install” | 安装 App 奖励可获得，手机能安装网站 |
 | 行值 | “Unavailable” | 邮箱不可绑定 |
 | 行值 | “English”“中文” | 后台账号的 **Language / 语言** 行 |
 | 行右侧按钮 | “Claim” | 手机号奖励可领取 |
-| 奖励行 | “+{amount} bonus” | 奖励可获得 |
+| 奖励行 | “+{amount} bonus” | 奖励可获得；安装 App 奖励可领取 |
+| 奖励行 | “+{amount} bonus · Open the app to claim” | 安装 App 奖励可获得，这个 Android 浏览器装过 App、没有再次提供安装 |
 | 奖励行 | “+{amount} bonus · Link email first” | 登录密码奖励需先绑定邮箱 |
 | 奖励行 | “+{amount} bonus · {email}” | 邮箱奖励可领取 |
 | 弹窗关闭按钮（读屏） | “Close” | 打开弹窗 |
