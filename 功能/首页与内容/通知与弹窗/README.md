@@ -9,7 +9,7 @@
 | Jira | 无 |
 | 玩家端入口 | 页头右侧的通知按钮（铃铛图标）打开通知中心；通知弹窗、活动弹窗和安装 App 横幅在玩家端页面自动出现，见[页面与入口](#页面与入口) |
 | 后台入口 | **内容管理 > 通知管理**；**内容管理 > 首页活动配置** 的 **活动弹窗** 页签 |
-| 核对基线 | 2026-12-09；玩家端 feat/us-ui-dev@d84969d0；后台 main@4f3282ef；后端 main@a0ea0946 |
+| 核对基线 | 2026-12-09；玩家端 feat/us-ui-dev@d84969d0；后台 main@4f3282ef；后端 main@a0ea0946。安装 App 横幅的奖励金额（KAN-1370）于 2026-12-15 按玩家端 feat/kan-1370-home-screen-bonus@0fe012d2、后端 main@54b8a143 核对 |
 
 ## 目标
 
@@ -500,6 +500,7 @@
 
 - 横幅显示在底部导航栏上方，没有底部导航栏时显示在屏幕底部，玩家可以继续操作页面。其他对话框打开时横幅暂时隐藏（R13）。
 - 横幅从左到右为：关闭按钮（读屏文字“Close”）、应用图标、网站名称和“One tap from your home screen”、**Install**。横幅的读屏标签为“Install the {name} app”，`{name}` 为网站名称。
+- 玩家的安装 App 奖励（[账号绑定奖励](../../活动/账号绑定奖励/README.md) R4）为可获得时，说明改为“Install and claim {amount} in the app”，`{amount}` 为奖励金额，例如 $3.00。横幅轮到弹出时先读取奖励状态，读到后才出现；读取失败时照常出现，显示原来的说明。
 - 横幅出现即计入弹出频率。
 - 玩家点击 **Install** 时开始安装并关闭横幅，安装流程按设备不同，见[安装 App](../安装%20App/README.md)。玩家点击关闭按钮时关闭横幅。
 - 游客账号也会看到横幅。
@@ -618,6 +619,7 @@
 | 拼多多活动弹窗按钮 | “Spin now” | 拼多多活动弹窗 |
 | 安装 App 横幅读屏标签 | “Install the {name} app” | 安装 App 横幅 |
 | 安装 App 横幅说明 | “One tap from your home screen” | 安装 App 横幅 |
+| 安装 App 横幅说明 | “Install and claim {amount} in the app” | 安装 App 横幅，安装 App 奖励可获得 |
 | 安装 App 横幅按钮 | “Install” | 安装 App 横幅 |
 | 安装 App 横幅关闭按钮读屏文字 | “Close” | 安装 App 横幅 |
 
