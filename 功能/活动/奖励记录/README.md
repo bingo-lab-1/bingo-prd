@@ -78,7 +78,7 @@
 | --- | --- | --- |
 | [注册送好礼](../注册送好礼/README.md) | “Welcome Gift” | `welcomeGift` |
 | 充值到账时发放的赠送彩金（比例赠送和固定彩金），见[充值](../../资金/充值/README.md) | “Deposit bonus” | `depositBonus` |
-| [首充破产补助](../首充破产补助/README.md) | “Deposit Aid” | `firstDepositRelief` |
+| [破产补助](../破产补助/README.md) | “Deposit Aid” | `firstDepositRelief` |
 | [账号绑定奖励](../账号绑定奖励/README.md) | “Account bonus” | `accountBonus` |
 | [每日挑战](../每日挑战/README.md) | “Daily Challenge” | `dailyChallenge` |
 | [每日签到](../每日签到/README.md) | “Daily Check-in” | `dailyCheckIn` |
@@ -172,7 +172,7 @@
 | [排行榜活动](../排行榜活动/README.md) | 领取回执的 **View reward history** | Leaderboard |
 | [VIP 俱乐部](../VIP%20俱乐部/README.md) | 页头的 **History**，页头较窄时只显示图标 | VIP reward |
 | [兑换码](../兑换码/README.md) | 页头的 **History**；兑换成功弹窗的 **View reward history** | Redeem Code |
-| [首充破产补助](../首充破产补助/README.md) | 活动页和支付结果页页头的 **History**；奖励详情页的 **Back to History**；直接打开奖励详情页时的返回按钮 | Deposit Aid |
+| [破产补助](../破产补助/README.md) | 活动页和支付结果页页头的 **History**；奖励详情页的 **Back to History**；直接打开奖励详情页时的返回按钮 | Deposit Aid |
 | 统计页，见[交易与投注记录](../../资金/交易与投注记录/README.md) R8 | “Rewards received”行 | 全部类型 |
 
 规则如下：

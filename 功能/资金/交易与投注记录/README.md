@@ -111,7 +111,7 @@
 | --- | --- |
 | [注册送好礼](../../活动/注册送好礼/README.md) | “Welcome Gift” |
 | 充值赠送，见[充值](../充值/README.md) | “Deposit bonus” |
-| [首充破产补助](../../活动/首充破产补助/README.md) | “Deposit Aid” |
+| [破产补助](../../活动/破产补助/README.md) | “Deposit Aid” |
 | [每日挑战](../../活动/每日挑战/README.md) | “Daily Challenge” |
 | [每日签到](../../活动/每日签到/README.md) | “Daily Check-in” |
 | [七日奖励](../../活动/七日奖励/README.md) | “7-Day Rewards” |
