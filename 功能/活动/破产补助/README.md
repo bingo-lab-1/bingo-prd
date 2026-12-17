@@ -9,7 +9,7 @@
 | Jira | KAN-1404 |
 | 玩家端入口 | `/first-deposit-relief`；首页浮窗区、活动入口栏、侧边栏 **Casino** 分组、Promotions 页和破产补助弹窗中只对持有宝箱的玩家显示的入口；首页轮播图 |
 | 后台入口 | **活动管理 > 充值活动配置 > 破产补助** |
-| 核对基线 | 2026-12-17；玩家端 feat/kan-1404-relief-rounds@e703fc4c；后台 feat/kan-1404-relief-rounds@c7ad14a8；后端 feat/kan-1404-relief-rounds@1238adca |
+| 核对基线 | 2026-12-17；玩家端 feat/us-ui-dev@3dfdc346；后台 main@c6669eb9；后端 main@095d7da7 |
 
 ## 目标
 

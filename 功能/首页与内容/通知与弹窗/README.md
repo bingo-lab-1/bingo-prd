@@ -9,7 +9,7 @@
 | Jira | 无 |
 | 玩家端入口 | 页头右侧的通知按钮（铃铛图标）打开通知中心；通知弹窗、活动弹窗和安装 App 横幅在玩家端页面自动出现，见[页面与入口](#页面与入口) |
 | 后台入口 | **内容管理 > 通知管理**；**内容管理 > 首页活动配置** 的 **活动弹窗** 页签 |
-| 核对基线 | 2026-12-09；玩家端 feat/us-ui-dev@d84969d0；后台 main@4f3282ef；后端 main@a0ea0946。安装 App 横幅的奖励金额（KAN-1370）于 2026-12-15 按玩家端 feat/kan-1370-home-screen-bonus@0fe012d2、后端 main@54b8a143 核对。破产补助的名称和按最近一个宝箱判断弹窗（KAN-1404）于 2026-12-17 按玩家端 feat/kan-1404-relief-rounds@bd1a0c86、后台 feat/kan-1404-relief-rounds@15017d36、后端 feat/kan-1404-relief-rounds@1238adca 核对 |
+| 核对基线 | 2026-12-09；玩家端 feat/us-ui-dev@d84969d0；后台 main@4f3282ef；后端 main@a0ea0946。安装 App 横幅的奖励金额（KAN-1370）于 2026-12-15 按玩家端 feat/kan-1370-home-screen-bonus@0fe012d2、后端 main@54b8a143 核对。破产补助的名称和按最近一个宝箱判断弹窗（KAN-1404）于 2026-12-17 按玩家端 feat/us-ui-dev@3dfdc346、后台 main@c6669eb9、后端 main@095d7da7 核对 |
 
 ## 目标
 
