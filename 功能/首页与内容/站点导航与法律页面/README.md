@@ -59,14 +59,14 @@
 - 屏幕宽度不超过 480 像素时，页面铺满屏幕宽度；超过 480 像素时（例如电脑浏览器），页面以 480 像素宽居中显示，两侧为深灰色背景。
 - 主布局从上到下依次为页头（R3）、页面内容和网站页脚（R7）；底部导航栏（R5）固定在屏幕底部；侧边栏（R6）收在左侧的抽屉中。
 - 页头的头像菜单和页面为宽屏设计的页头内容在任何宽度下都不显示（见[问题与结论](#问题与结论)）。
-- 主布局还承载在线客服面板、通知弹窗、活动弹窗和首充破产补助提示，规则见[在线客服](../../客服/在线客服/README.md)、[通知与弹窗](../通知与弹窗/README.md)和[首充破产补助](../../活动/首充破产补助/README.md)。
+- 主布局还承载在线客服面板、通知弹窗、活动弹窗和破产补助提示，规则见[在线客服](../../客服/在线客服/README.md)、[通知与弹窗](../通知与弹窗/README.md)和[破产补助](../../活动/破产补助/README.md)。
 
 ### R2 嵌入模式
 
 玩家端被嵌在其他网页中打开，或地址带参数 `embedded=true` 时，只显示页面内容。
 
 - 不显示页头、底部导航栏、侧边栏和网站页脚。
-- 不显示在线客服面板，不弹出通知弹窗、活动弹窗和首充破产补助提示，见[通知与弹窗](../通知与弹窗/README.md)。
+- 不显示在线客服面板，不弹出通知弹窗、活动弹窗和破产补助提示，见[通知与弹窗](../通知与弹窗/README.md)。
 
 ### R3 页头
 
@@ -132,7 +132,7 @@
 
 | 分组 | 入口和打开的页面 | 显示条件 |
 | --- | --- | --- |
-| **Casino** | 活动：**Leaderboard**（`/bet-ranking`）、**Deposit Aid**（`/first-deposit-relief`）、**Lucky Wheel**（`/lucky-wheel`）、**Spin & Invite**（`/pdd-spin`）、**Invite & Earn**（`/invite-chest`）、**Welcome Gift**（`/register-gift`）；原创游戏：**Crash**、**Plinko**、**Baccarat**、**Blackjack**、**Roulette**、**Limbo**、**Dice**、**Mines**（`/casino/games/{游戏}`） | 分组始终显示；**Deposit Aid** 只对持有宝箱的玩家显示，见[首充破产补助](../../活动/首充破产补助/README.md) R20；原创游戏入口只在游戏开放时显示，见[游戏与厂家](../../游戏/游戏与厂家/README.md) R5 |
+| **Casino** | 活动：**Leaderboard**（`/bet-ranking`）、**Deposit Aid**（`/first-deposit-relief`）、**Lucky Wheel**（`/lucky-wheel`）、**Spin & Invite**（`/pdd-spin`）、**Invite & Earn**（`/invite-chest`）、**Welcome Gift**（`/register-gift`）；原创游戏：**Crash**、**Plinko**、**Baccarat**、**Blackjack**、**Roulette**、**Limbo**、**Dice**、**Mines**（`/casino/games/{游戏}`） | 分组始终显示；**Deposit Aid** 只对持有宝箱的玩家显示，见[破产补助](../../活动/破产补助/README.md) R20；原创游戏入口只在游戏开放时显示，见[游戏与厂家](../../游戏/游戏与厂家/README.md) R5 |
 | **Sports** | 没有入口 | 始终显示 |
 | 无分组名 | **Bingo Poker**（`/casino/games/texas`） | 德州扑克开放时显示 |
 | **Crypto Futures** | 分组名打开 `/crypto`；展开后列出合约资产，每行显示资产图标、名称、最新价格和涨跌箭头，点击打开 `/crypto/{资产}` | Crypto Futures 开放时显示 |
@@ -279,7 +279,7 @@
 
 - 打开的地址没有对应的页面。
 - 打开关闭的原创游戏，或当前站点没有提供的原创游戏，见[游戏与厂家](../../游戏/游戏与厂家/README.md) R5。
-- 没有宝箱的玩家打开首充破产补助的页面，见[首充破产补助](../../活动/首充破产补助/README.md) R17。
+- 没有宝箱的玩家打开破产补助的页面，见[破产补助](../../活动/破产补助/README.md) R17。
 
 显示规则如下：
 
@@ -314,7 +314,7 @@
 | 条款与条件页 `/docs/teams-and-conditions` | 注册页和安装页的 **Terms of Service**；直接打开地址 | 条款正文（R11、R12） |
 | 隐私政策页 `/docs/privacy-policy` | 注册页和安装页的 **Privacy Policy**；直接打开地址 | 隐私政策正文（R11、R13） |
 | 负责任博彩页 `/docs/responsible-gambling` | 没有入口，只能直接打开地址 | 负责任博彩说明（R11、R14） |
-| 404 页面 | 打开不存在的地址、关闭的原创游戏，或没有宝箱时打开首充破产补助的页面 | 插图、标题和 **Go Home**（R15） |
+| 404 页面 | 打开不存在的地址、关闭的原创游戏，或没有宝箱时打开破产补助的页面 | 插图、标题和 **Go Home**（R15） |
 | 出错页面 | 页面出现没有被处理的错误 | 标题、说明和 **Try again**（R16） |
 | 登录注册弹窗 | 页头的登录按钮 | 见[注册与登录](../../账号/注册与登录/README.md) |
 | 充值页 `/account/deposit` | 页头钱包的“+” | 见[充值](../../资金/充值/README.md) |

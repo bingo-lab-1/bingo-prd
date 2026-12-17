@@ -78,7 +78,7 @@
 | --- | --- | --- |
 | [注册送好礼](../注册送好礼/README.md) | “Welcome Gift” | `welcomeGift` |
 | 充值到账时发放的赠送彩金（比例赠送和固定彩金），见[充值](../../资金/充值/README.md) | “Deposit bonus” | `depositBonus` |
-| [首充破产补助](../首充破产补助/README.md) | “Deposit Aid” | `firstDepositRelief` |
+| [破产补助](../破产补助/README.md) | “Deposit Aid” | `firstDepositRelief` |
 | [账号绑定奖励](../账号绑定奖励/README.md) | “Account bonus” | `accountBonus` |
 | [每日挑战](../每日挑战/README.md) | “Daily Challenge” | `dailyChallenge` |
 | [每日签到](../每日签到/README.md) | “Daily Check-in” | `dailyCheckIn` |
@@ -127,7 +127,7 @@
   - 不是有效日期：“Enter a valid date.”
   - 晚于今天：“Choose today or an earlier date.”
   - 开始日期晚于结束日期：两个字段都显示“Start date must be on or before end date.”
-- **Reward type** 的选项为“All”（默认）和 R3 表中的 15 个名称，顺序同 R3 表。“Deposit Aid”只对持有首充破产补助宝箱的玩家显示；当前条件已是“Deposit Aid”时（例如从首充破产补助的入口进入），选项中保留它。
+- **Reward type** 的选项为“All”（默认）和 R3 表中的 15 个名称，顺序同 R3 表。“Deposit Aid”只对持有破产补助宝箱的玩家显示；当前条件已是“Deposit Aid”时（例如从破产补助的入口进入），选项中保留它。
 - 玩家点击 **Apply** 后，弹窗关闭，页面地址换成新条件（R6），列表从第一批重新加载。点击 **Reset** 立即恢复默认条件并关闭弹窗。玩家关闭弹窗时，修改不生效。
 
 ### R6 链接中的筛选条件
@@ -172,7 +172,7 @@
 | [排行榜活动](../排行榜活动/README.md) | 领取回执的 **View reward history** | Leaderboard |
 | [VIP 俱乐部](../VIP%20俱乐部/README.md) | 页头的 **History**，页头较窄时只显示图标 | VIP reward |
 | [兑换码](../兑换码/README.md) | 页头的 **History**；兑换成功弹窗的 **View reward history** | Redeem Code |
-| [首充破产补助](../首充破产补助/README.md) | 活动页和支付结果页页头的 **History**；奖励详情页的 **Back to History**；直接打开奖励详情页时的返回按钮 | Deposit Aid |
+| [破产补助](../破产补助/README.md) | 活动页和支付结果页页头的 **History**；奖励详情页的 **Back to History**；直接打开奖励详情页时的返回按钮 | Deposit Aid |
 | 统计页，见[交易与投注记录](../../资金/交易与投注记录/README.md) R8 | “Rewards received”行 | 全部类型 |
 
 规则如下：
@@ -268,7 +268,7 @@
 | 统计页的“Rewards received”显示注册以来的累计金额，点击后打开的奖励记录默认只列最近 30 天，金额与列表对不上 | 未决定 |
 | 注册送好礼、账号绑定奖励和充值赠送没有打开奖励记录的入口；账户页也没有入口（快捷入口 **Rewards** 打开 Promotions 页），玩家只能经统计页的“Rewards received”进入 | 未决定 |
 | 打开奖励记录的入口文字不统一：“History”“View reward”“View reward history”“View history”“Back to History”，页面标题为“Rewards history” | 未决定 |
-| 七日奖励、每日签到和首充破产补助各有奖励详情页，详情页有回到奖励记录的入口，但奖励记录中的记录不能打开详情页 | 未决定 |
+| 七日奖励、每日签到和破产补助各有奖励详情页，详情页有回到奖励记录的入口，但奖励记录中的记录不能打开详情页 | 未决定 |
 
 ## 不做
 

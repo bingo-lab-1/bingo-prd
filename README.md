@@ -63,7 +63,7 @@
 | [注册送好礼](功能/活动/注册送好礼/README.md) | `/register-gift` | **活动管理 > 注册送好礼** |
 | [账号绑定奖励](功能/活动/账号绑定奖励/README.md) | 设置页 `/account/settings`；规则页 `/account/settings/rules` | **活动管理 > 账号绑定奖励** |
 | [排行榜活动](功能/活动/排行榜活动/README.md) | `/bet-ranking` | **活动管理 > 排行榜活动** |
-| [首充破产补助](功能/活动/首充破产补助/README.md) | `/first-deposit-relief` | **活动管理 > 充值活动配置 > 首充破产补助** |
+| [破产补助](功能/活动/破产补助/README.md) | `/first-deposit-relief` | **活动管理 > 充值活动配置 > 破产补助** |
 | [红包雨](功能/活动/红包雨/README.md) | `/red-packet-rain` | **活动管理 > 充值活动配置 > 红包雨** |
 | [刮刮乐](功能/活动/刮刮乐/README.md) | `/scratch-card` | **活动管理 > 充值活动配置 > 刮刮乐** |
 | [兑换码](功能/活动/兑换码/README.md) | `/redemption-code` | **活动管理 > 兑换码管理** |
