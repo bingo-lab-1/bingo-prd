@@ -46,7 +46,7 @@
 | [支付通道与币种](功能/资金/支付通道与币种/README.md) | 无独立页面；体现在充值、提现和余额 | **财务管理 > 币种管理**、**Crypto 配置中心**、**法币通道配置** |
 | [链上资产归集](功能/资金/链上资产归集/README.md) | 无 | **财务管理 > 链上资产归集** |
 | [提现](功能/资金/提现/README.md) | `/account/withdraw` | **财务管理 > 提现管理** |
-| [打码](功能/资金/打码/README.md) | `/account/withdraw` 的打码进度 | **系统管理 > 打码通用配置** |
+| [打码](功能/资金/打码/README.md) | `/account/withdraw` 的打码进度 | **会员管理 > 会员列表** 中的会员详情 |
 | [交易与投注记录](功能/资金/交易与投注记录/README.md) | `/account/history`、`/account/bet-records`、`/account/statistics` | **会员管理 > 账变记录**、**投注明细** |
 
 ### 活动
