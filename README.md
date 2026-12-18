@@ -33,7 +33,7 @@
 | 功能 | 玩家端 | 后台 |
 | --- | --- | --- |
 | [游戏与厂家](功能/游戏/游戏与厂家/README.md) | `/game-providers`、`/casino/provider-games` | **游戏管理 > 平台管理**、**子游戏管理**、**第三方游戏** |
-| [游戏大厅](功能/游戏/游戏大厅/README.md) | 首页游戏区、`/game-providers` | **游戏管理 > 第三方游戏** 的 **游戏展示**、**类型管理**、**热门管理** |
+| [游戏大厅](功能/游戏/游戏大厅/README.md) | 首页游戏区、`/game-providers` | **游戏管理 > 第三方游戏** 的 **游戏展示** |
 | [原创游戏](功能/游戏/原创游戏/README.md) | `/casino/games/{game}`、`/provably-fair/*` | 无；开关见游戏与厂家 |
 | [德州扑克](功能/游戏/德州扑克/README.md) | `/casino/games/texas`（Bingo Poker） | 无；开关见游戏与厂家 |
 | [Crypto Futures](功能/游戏/Crypto%20Futures/README.md) | `/crypto`、`/crypto/{name}` | 无；开关见游戏与厂家 |
