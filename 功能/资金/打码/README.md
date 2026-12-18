@@ -9,7 +9,7 @@
 | Jira | 无 |
 | 玩家端入口 | 提现页 `/account/withdraw` 的打码进度和打码明细；充值页 `/account/deposit` 的 **Offer rules & wagering** |
 | 后台入口 | **财务管理 > 充值管理 > 充值商品与赠送** 的 **首充前余额打码倍数**；**会员管理 > 会员列表** 中的会员详情；**会员管理 > 账变记录** |
-| 核对基线 | 2026-12-18；玩家端 feat/us-ui-dev@d72303c4；后台 chore/retire-coding-multiple@1ef2fa1a；后端 main@7a0979b6 |
+| 核对基线 | 2026-12-18；玩家端 feat/us-ui-dev@d72303c4；后台 main@f863d194；后端 main@7a0979b6 |
 
 ## 目标
 
