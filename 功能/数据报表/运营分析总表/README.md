@@ -9,7 +9,7 @@
 | Jira | 无 |
 | 玩家端入口 | 无 |
 | 后台入口 | **报表管理 > 运营分析总表** |
-| 核对基线 | 2026-12-07；后台 main@4f3282ef；后端 main@7a0979b6。账号数据范围按渠道分配于 2026-12-18 按后台 feat/account-channel-scope@d8b6c356、后端 feat/account-channel-scope@c1299941 核对 |
+| 核对基线 | 2026-12-07；后台 main@4f3282ef；后端 main@7a0979b6。账号数据范围按渠道分配于 2026-12-18 按后台 main@24cddd61、后端 main@09cb5ef7 核对 |
 
 ## 目标
 

@@ -9,7 +9,7 @@
 | Jira | 无 |
 | 玩家端入口 | 没有独立页面。H5 推广链接打开首页 `/?ch={渠道 ID}`，PWA 链接打开安装页 `/install?ch={渠道 ID}`，APP 链接在合作方的套壳 App 中打开首页；地址带 `ch` 参数的任一页面都记录渠道（R7） |
 | 后台入口 | **推广渠道 > 推广渠道** |
-| 核对基线 | 2026-12-07；玩家端 feat/us-ui-dev@d72303c4；后台 main@4f3282ef；后端 main@7a0979b6。账号数据范围按渠道分配于 2026-12-18 按后台 feat/account-channel-scope@d8b6c356、后端 feat/account-channel-scope@c1299941 核对 |
+| 核对基线 | 2026-12-07；玩家端 feat/us-ui-dev@d72303c4；后台 main@4f3282ef；后端 main@7a0979b6。账号数据范围按渠道分配于 2026-12-18 按后台 main@24cddd61、后端 main@09cb5ef7 核对 |
 
 ## 目标
 

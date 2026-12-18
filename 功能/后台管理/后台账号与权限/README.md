@@ -9,7 +9,7 @@
 | Jira | 无 |
 | 玩家端入口 | 无；修改登录密码在玩家端设置页 `/account/settings`（R2） |
 | 后台入口 | 登录页 `/sign-in`；**系统管理 > 用户管理**、**系统管理 > 角色管理**、**系统管理 > 权限管理**、**系统管理 > 操作日志**；左侧菜单底部的账号菜单；顶栏 |
-| 核对基线 | 2026-12-07；玩家端 feat/us-ui-dev@d72303c4；后台 main@4f3282ef；后端 main@7a0979b6。账号数据范围按渠道分配于 2026-12-18 按后台 feat/account-channel-scope@d8b6c356、后端 feat/account-channel-scope@c1299941 核对 |
+| 核对基线 | 2026-12-07；玩家端 feat/us-ui-dev@d72303c4；后台 main@4f3282ef；后端 main@7a0979b6。账号数据范围按渠道分配于 2026-12-18 按后台 main@24cddd61、后端 main@09cb5ef7 核对 |
 
 ## 目标
 

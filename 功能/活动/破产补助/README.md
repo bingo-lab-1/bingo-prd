@@ -9,7 +9,7 @@
 | Jira | KAN-1404 |
 | 玩家端入口 | `/first-deposit-relief`；首页浮窗区、活动入口栏、侧边栏 **Casino** 分组、Promotions 页和破产补助弹窗中只对持有宝箱的玩家显示的入口；首页轮播图 |
 | 后台入口 | **活动管理 > 充值活动配置 > 破产补助** |
-| 核对基线 | 2026-12-17；玩家端 feat/us-ui-dev@3dfdc346；后台 main@c6669eb9；后端 main@095d7da7。权限“全部数据范围”的名称于 2026-12-18 按后端 feat/account-channel-scope@c1299941 核对 |
+| 核对基线 | 2026-12-17；玩家端 feat/us-ui-dev@3dfdc346；后台 main@c6669eb9；后端 main@095d7da7。权限“全部数据范围”的名称于 2026-12-18 按后端 main@09cb5ef7 核对 |
 
 ## 目标
 
