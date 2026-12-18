@@ -7,7 +7,7 @@
 | 文档状态 | 已定稿 |
 | 文档负责人 | @Valliam |
 | Jira | 无 |
-| 核对基线 | 2026-12-07；玩家端 feat/us-ui-dev@d72303c4；后台 main@4f3282ef；后端 main@7a0979b6。类型管理、热门管理和子游戏的类型、热门标记下线于 2026-12-18 按后台 chore/retire-game-type-hot@db40f6f7、后端 chore/sub-game-type-optional@3373843c 核对 |
+| 核对基线 | 2026-12-07；玩家端 feat/us-ui-dev@d72303c4；后台 main@4f3282ef；后端 main@7a0979b6。类型管理、热门管理和子游戏的类型、热门标记下线于 2026-12-18 按后台 main@6fe44c53、后端 main@bfc8b710 核对 |
 
 ## 适用范围
 

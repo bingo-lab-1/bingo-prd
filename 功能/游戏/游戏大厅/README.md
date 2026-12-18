@@ -9,7 +9,7 @@
 | Jira | 无 |
 | 玩家端入口 | 首页 `/` 的游戏区；游戏列表页 `/game-providers`（侧边栏 **Game Providers**、游戏区的 **View All**）；`/casino/provider-games` |
 | 后台入口 | **游戏管理 > 第三方游戏** 的 **游戏展示** 页签 |
-| 核对基线 | 2026-12-07；玩家端 feat/us-ui-dev@d72303c4；后台 main@4f3282ef；后端 main@7a0979b6。类型管理、热门管理和子游戏的类型、热门标记下线于 2026-12-18 按后台 chore/retire-game-type-hot@db40f6f7、后端 chore/sub-game-type-optional@3373843c 核对 |
+| 核对基线 | 2026-12-07；玩家端 feat/us-ui-dev@d72303c4；后台 main@4f3282ef；后端 main@7a0979b6。类型管理、热门管理和子游戏的类型、热门标记下线于 2026-12-18 按后台 main@6fe44c53、后端 main@bfc8b710 核对 |
 
 ## 目标
 
