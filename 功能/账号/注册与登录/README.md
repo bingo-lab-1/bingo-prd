@@ -120,7 +120,7 @@
 
 | 字段 | 说明 | 必填 | 默认值 | 取值范围与校验 |
 | --- | --- | --- | --- | --- |
-| 手机号 | 手机号方式时显示；占位和说明同登录页，说明右侧是 **Use email** | 是 | 无；游客账号已有验证过的手机号时为该号码，不能修改，下方说明换成“Already linked to your account.” | 规则同登录页 |
+| 手机号 | 手机号方式时显示；占位和说明同登录页，说明右侧是 **Use email** | 是 | 无；游客账号已有验证过的手机号时为该号码，不能修改，下方说明换成“Already linked to your account” | 规则同登录页 |
 | 邮箱 | 邮箱方式时显示；占位和说明同登录页，说明右侧是 **Use phone** | 是 | 无；游客账号已绑定邮箱时为该邮箱，不能修改，下方说明同上 | 规则同登录页 |
 | 密码 | 占位“Password”，下方说明“Create your password.” | 是 | 无 | 8 至 128 个字符（含两端）；少于 8 个时提示“Use a password with at least 8 characters.”，超过 128 个时提示“Use a password with no more than 128 characters.” |
 | 确认密码 | 占位“Confirm password”，下方说明“Enter the same password again.” | 是 | 无 | 为空时提示“Confirm your password.”；与密码不一致时提示“The passwords do not match.” |
@@ -137,7 +137,7 @@
 2. 提交期间按钮显示加载状态，弹窗不能关闭。正在创建游客账号时，等创建有了结果再注册。地区准入拦截，或查询当前账号没有得到应答时，不注册，提示原因。
 3. 当前是游客账号时，系统按 R4 校验后，把手机号或邮箱和密码保存到这个账号，账号成为正式账号（R8），当前登录保持不变。
 4. 没有玩家账号时，注册请求附带玩家端保存的邀请码、推广渠道和广告点击信息；系统按 R4 校验，创建正式账号并按 R5 初始化。
-5. 注册成功后，玩家端重新读取账号并关闭所有弹窗，同一浏览器的其他标签页同时更新。注册已经成功而玩家端没有收到应答时，玩家用同样的手机号或邮箱和密码再次提交，按注册成功处理。确认当前账号就是刚注册的账号后，玩家端打开注册成功弹窗：图标、“You're all set!”、“Your account has been created.”和 **Get Started**，玩家点击 **Get Started** 关闭弹窗。当前是其他账号时，不打开注册成功弹窗。
+5. 注册成功后，玩家端重新读取账号并关闭所有弹窗，同一浏览器的其他标签页同时更新。注册已经成功而玩家端没有收到应答时，玩家用同样的手机号或邮箱和密码再次提交，按注册成功处理。确认当前账号就是刚注册的账号后，玩家端打开注册成功弹窗：图标、“You're all set!”、“You can now log in with your password on any device.”和 **Get Started**，玩家点击 **Get Started** 关闭弹窗。当前是其他账号时，不打开注册成功弹窗。
 
 注册规则如下：
 
@@ -479,7 +479,7 @@
 
 第一步，填写手机号：
 
-- 手机号的校验规则同 R2，输入框下方说明为“You'll get a 6-digit code by text message.”，右侧是 **Log in with a password**。
+- 手机号的校验规则同 R2，输入框下方说明为“You'll get a 6-digit code by SMS”，右侧是 **Log in with a password**。
 - 当前是游客账号、填写的不是这个账号自己的手机号时，玩家点击 **Send code** 后先看到离开游客账号的提示（R8），点击 **Continue anyway** 后才发送。
 
 系统按以下顺序检查，遇到第一个不满足的条件即拒绝，提示显示在表单下方：
@@ -494,11 +494,16 @@
    - 后台账号。
 5. 同一号码或同一 IP 超过发送限制：提示同第 3 条。限制与[账户中心](../账户中心/README.md) R5 相同，两处的发送合并计算。
 
+发送结果的处理如下：
+
+- 第 3 条和第 5 条拒绝，或短信服务商拒绝发送后，**Send code** 换成 60 秒倒计时“Resend in {seconds}s”，不可点击；玩家改成其他号码时可以立即发送。
+- 没有收到应答（网络中断或超时）时，提示连接失败，按钮照常可用。玩家再次点击时，如果校验码其实已经发出，系统不重复发送，直接进入填写校验码的步骤，并显示剩余时间。
+
 全部通过后，系统发送校验码。校验码的位数、有效期、输错次数和短信服务商异常时的处理同账户中心 R5，登录和验证手机号的校验码不能互相使用。玩家重新发送后，当前页面只接受最新的校验码；其他人为同一号码请求校验码，不影响玩家已经收到的。
 
 第二步，填写校验码：
 
-- 说明显示完整号码和剩余有效分钟数，下方是 **Log In**、**Resend code** 和 **Use a different number**。**Resend code** 在发送后 60 秒内显示倒计时，不可点击。
+- 说明显示完整号码和剩余有效分钟数，下方是 **Log In**、**Resend code** 和 **Use a different number**，底部是 **Log in with a password** 和 **Sign Up**。**Resend code** 在发送后 60 秒内显示倒计时，不可点击。
 - 玩家关闭弹窗或刷新页面后重新打开弹窗，校验码还没有过期时，直接回到这一步。
 - 玩家点击 **Use a different number** 回到上一步，60 秒内又填写同一个号码时，不重新发送，直接回到这一步。
 - 校验码错误、过期或输错 5 次时，提示同账户中心 R5。发送之后账号才被封禁登录的，提示“Account login is frozen”。
@@ -563,7 +568,7 @@
 | 密码输入框占位 | “Password” | 始终 |
 | 密码输入框下方说明 | “Enter your password.” | 登录页 |
 | 密码输入框下方说明 | “Create your password.” | 注册页 |
-| 手机号或邮箱输入框下方说明 | “Already linked to your account.” | 注册页，游客账号已有验证过的手机号或已绑定邮箱 |
+| 手机号或邮箱输入框下方说明 | “Already linked to your account” | 注册页，游客账号已有验证过的手机号或已绑定邮箱 |
 | 确认密码输入框占位 | “Confirm password” | 注册页 |
 | 确认密码输入框下方说明 | “Enter the same password again.” | 注册页 |
 | 密码显示按钮的读屏文字 | “Show password” | 密码隐藏时 |
@@ -580,15 +585,15 @@
 | 切换方式 | “Log in with phone” | 登录页，邮箱方式 |
 | 切换到注册页 | “Sign Up” | 登录页底部 |
 | 切换到校验码登录 | “Log in with a code” | 登录页，手机号方式 |
-| 切换到密码登录 | “Log in with a password” | 校验码登录，填写手机号时 |
-| 手机号输入框下方说明 | “You'll get a 6-digit code by text message.” | 校验码登录，填写手机号时 |
+| 切换到密码登录 | “Log in with a password” | 校验码登录 |
+| 手机号输入框下方说明 | “You'll get a 6-digit code by SMS” | 校验码登录，填写手机号时 |
 | 发送按钮 | “Send code” | 校验码登录，填写手机号时 |
 | 填写校验码的说明 | “Code sent to {phone}. It is valid for {minutes} minutes.” | 校验码已发送；`{phone}` 为完整号码 |
 | 填写校验码的说明 | “Code sent to {phone}. It is valid for {minutes} more minutes.” | 关闭弹窗或刷新页面后重新打开弹窗，接着填写 |
 | 填写校验码的说明 | “Delivery is being confirmed. If you receive the code, enter it below.” | 无法确认短信是否送达 |
 | 校验码输入框 | “Verification code” | 填写校验码时 |
 | 重新发送按钮 | “Resend code” | 倒计时结束 |
-| 重新发送按钮 | “Resend in {seconds}s” | 发送后 60 秒内，不可点击 |
+| 重新发送按钮 | “Resend in {seconds}s” | 发送后 60 秒内，或发送被限制时，不可点击 |
 | 更换号码 | “Use a different number” | 填写校验码时 |
 | 切换方式 | “Use email” | 注册页，手机号方式 |
 | 切换方式 | “Use phone” | 注册页，邮箱方式 |
@@ -642,7 +647,7 @@
 | 弹窗底部按钮 | “Retry” | 游客账号创建失败且可以重试 |
 | 弹窗标题下方 | R7 表格中的 10 条提示 | 游客账号创建失败 |
 | 注册成功弹窗标题 | “You're all set!” | 注册成功 |
-| 注册成功弹窗说明 | “Your account has been created.” | 注册成功 |
+| 注册成功弹窗说明 | “You can now log in with your password on any device.” | 注册成功 |
 | 注册成功弹窗按钮 | “Get Started” | 注册成功 |
 | 页头登录按钮 | “log in” | 没有玩家账号；主页头的按钮把每个单词的首字母显示为大写，游戏厂家列表页和第三方游戏页的按钮按原文小写显示 |
 | 账户页按钮 | “Switch account” | 游客账号 |
