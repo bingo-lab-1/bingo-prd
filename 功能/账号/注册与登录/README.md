@@ -169,6 +169,7 @@
 - 手机号、邮箱和密码的格式，以及手机号或邮箱已被其他账号使用的提示，同上面第 1 条和第 6 条。
 - 游客账号已有另一个手机号：“A different login phone number is already linked. Contact support to change it.”。
 - 游客账号已绑定另一个邮箱：“This account already has an email address”。
+- 游客账号被封禁登录：“Account login is frozen”。
 
 限制的计算规则如下：
 
@@ -259,7 +260,7 @@
 - 玩家在登录注册弹窗的注册页注册（R3），或在[账户中心](../账户中心/README.md)验证手机号或邮箱后设置密码，系统把这个游客账号直接转为正式账号，账号、余额和记录不变。验证和设置密码的界面见账户中心。
 - 在账户中心设置密码时，没有已验证的手机号或邮箱的，系统拒绝，提示“Verify a phone number or email address before setting a password”。
 - 密码为 8 至 128 个字符（含两端）。
-- 转为正式账号后，玩家用手机号或邮箱加密码登录（R2）。
+- 转为正式账号后，玩家用手机号或邮箱加密码登录（R2）。同一账号在其他浏览器中的登录保持不变。
 
 ### R9 退出登录
 
@@ -485,18 +486,22 @@
 
 1. 地区准入拦截：弹窗内容换成拦截说明，见[地区准入](../地区准入/README.md)。
 2. 站点不能发送短信：“SMS verification is currently unavailable. Please try again later.”。
-3. 同一 IP 每小时的请求次数达到上限：“Too many SMS requests. Wait before requesting another code.”。每次请求都计入，不论号码有没有账号。
-4. 没有账号验证过这个手机号：“No account has verified this phone number. Check the number, or log in with your password.”。用这个手机号注册但没有验证过的账号和后台账号不能用校验码登录。
-5. 同一号码超过发送限制：提示同第 3 条。限制与[账户中心](../账户中心/README.md) R5 相同，两处的发送合并计算。
+3. 同一 IP 每小时的请求次数达到上限：“Too many SMS requests. Wait before requesting another code.”。每次请求都计入，不论有没有发出短信；这个次数与验证手机号的发送次数分开计算。
+4. 没有账号用校验码验证过这个手机号：“No account has verified this phone number. Check the number, or log in with your password.”。以下账号按没有账号处理，不发短信：
+   - 用这个手机号注册，但没有验证过的账号。
+   - 手机号由运营在后台标为已验证，玩家没有用校验码验证过的账号。
+   - 被封禁登录的账号。
+   - 后台账号。
+5. 同一号码或同一 IP 超过发送限制：提示同第 3 条。限制与[账户中心](../账户中心/README.md) R5 相同，两处的发送合并计算。
 
-全部通过后，系统发送校验码。校验码的位数、有效期、输错次数和短信服务商异常时的处理同账户中心 R5，登录和验证手机号的校验码不能互相使用。同一号码再次发送登录校验码时，旧的失效。
+全部通过后，系统发送校验码。校验码的位数、有效期、输错次数和短信服务商异常时的处理同账户中心 R5，登录和验证手机号的校验码不能互相使用。玩家重新发送后，当前页面只接受最新的校验码；其他人为同一号码请求校验码，不影响玩家已经收到的。
 
 第二步，填写校验码：
 
 - 说明显示完整号码和剩余有效分钟数，下方是 **Log In**、**Resend code** 和 **Use a different number**。**Resend code** 在发送后 60 秒内显示倒计时，不可点击。
 - 玩家关闭弹窗或刷新页面后重新打开弹窗，校验码还没有过期时，直接回到这一步。
 - 玩家点击 **Use a different number** 回到上一步，60 秒内又填写同一个号码时，不重新发送，直接回到这一步。
-- 校验码错误、过期或输错 5 次时，提示同账户中心 R5。账号被封禁登录时提示“Account login is frozen”。
+- 校验码错误、过期或输错 5 次时，提示同账户中心 R5。发送之后账号才被封禁登录的，提示“Account login is frozen”。
 - 地区准入拦截时校验码不作废，玩家恢复访问后可以继续使用。
 - 校验通过后，系统创建新会话，玩家端切换到该账号，之后同 R2 登录流程第 4 步。登录游客账号后，账号仍是游客账号。
 
@@ -619,7 +624,7 @@
 | 表单下方提示 | “Unable to create account” | 系统创建账号失败 |
 | 表单下方提示 | “Unable to create session” | 系统创建会话失败 |
 | 字段提示 | “Enter the 6-digit code.” | 校验码不是 6 位数字 |
-| 表单下方提示 | “No account has verified this phone number. Check the number, or log in with your password.” | 没有账号验证过这个手机号 |
+| 表单下方提示 | “No account has verified this phone number. Check the number, or log in with your password.” | 没有账号用校验码验证过这个手机号，或账号不能用校验码登录 |
 | 表单下方提示 | “Too many SMS requests. Wait before requesting another code.” | 超过校验码的发送限制 |
 | 表单下方提示 | “Unable to send the SMS code. Please try again later.” | 短信服务商拒绝发送 |
 | 表单下方提示 | “SMS verification is currently unavailable. Please try again later.” | 站点不能发送短信 |

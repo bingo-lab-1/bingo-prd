@@ -173,7 +173,7 @@
 1. 读取验证状态期间显示“Checking SMS verification…”；读取失败时显示错误提示和 **Retry**，点击后重新读取。
 2. 账号的手机号已验证：显示“Your phone number is verified and linked.”和 **Done**，点击关闭弹窗。
 3. 站点不能发送短信：显示“SMS verification is currently unavailable. Please try again later.”。
-4. 当前会话中有已发出、未过期、未使用的校验码（例如玩家关闭弹窗后重新打开）：直接进入填写校验码的步骤。
+4. 当前会话中有已发出、未过期、未使用的校验码（例如玩家关闭弹窗后重新打开），并且账号还没有手机号，或校验码就是发到账号手机号的：直接进入填写校验码的步骤。
 5. 其他情况：进入填写手机号的步骤。
 
 填写手机号的规则如下：
