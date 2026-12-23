@@ -194,7 +194,7 @@
 3. 站点不能发送短信：“SMS verification is currently unavailable. Please try again later.”。
 4. 账号已有另一个手机号：“A different login phone number is already linked. Contact support to change it.”。
 5. 账号的手机号已验证：“This phone number is already verified.”。
-6. 号码已属于其他账号：“Phone number is already registered”。
+6. 号码已属于其他账号：“Phone number is already registered”。提示下方显示 **Log in with this number**，点击后弹窗关闭，玩家端打开登录注册弹窗，用这个号码接收校验码登录，见[注册与登录](../注册与登录/README.md) R18。
 7. 超过发送限制：“Too many SMS requests. Wait before requesting another code.”。限制如下：
    - 同一账号、同一号码各自 60 秒内只能发送 1 次。
    - 同一账号每小时最多 5 次，24 小时内最多 10 次；同一号码同样每小时最多 5 次，24 小时内最多 10 次。
@@ -232,7 +232,7 @@
 4. 已经输错 5 次：“Too many incorrect attempts. Request a new code.”。
 5. 校验码错误：错误次数加 1。第 5 次输错时提示“Too many incorrect attempts. Request a new code.”，否则提示“The code is incorrect or no longer valid.”。
 6. 再次检查发送规则第 4 至 6 条。
-7. 全部通过后，系统把号码保存为账号已验证的手机号，校验码作废。玩家之后可以用此手机号登录；游客账号还要设置登录密码（R9）。
+7. 全部通过后，系统把号码保存为账号已验证的手机号，校验码作废。玩家之后可以用此手机号和短信校验码登录，设置登录密码后也可以用密码登录；游客账号设置密码见 R9。
 
 验证成功后，玩家端刷新设置，关闭弹窗，提示“Phone number verified and linked”。**Phone** 行显示“Verified”；手机号奖励可领取时，行右侧显示 **Claim**，玩家端不自动领取（R10）。验证已成功但刷新设置失败时，弹窗中显示“Unable to load your settings”。
 
