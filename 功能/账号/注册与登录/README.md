@@ -120,8 +120,8 @@
 
 | 字段 | 说明 | 必填 | 默认值 | 取值范围与校验 |
 | --- | --- | --- | --- | --- |
-| 手机号 | 手机号方式时显示；占位和说明同登录页，说明右侧是 **Use email** | 是 | 无；游客账号已有手机号时为该号码 | 规则同登录页 |
-| 邮箱 | 邮箱方式时显示；占位和说明同登录页，说明右侧是 **Use phone** | 是 | 无；游客账号已绑定邮箱时为该邮箱 | 规则同登录页 |
+| 手机号 | 手机号方式时显示；占位和说明同登录页，说明右侧是 **Use email** | 是 | 无；游客账号已有手机号时为该号码，不能修改，下方说明换成“Already linked to your account.” | 规则同登录页 |
+| 邮箱 | 邮箱方式时显示；占位和说明同登录页，说明右侧是 **Use phone** | 是 | 无；游客账号已绑定邮箱时为该邮箱，不能修改，下方说明同上 | 规则同登录页 |
 | 密码 | 占位“Password”，下方说明“Create your password.” | 是 | 无 | 8 至 128 个字符（含两端）；少于 8 个时提示“Use a password with at least 8 characters.”，超过 128 个时提示“Use a password with no more than 128 characters.” |
 | 确认密码 | 占位“Confirm password”，下方说明“Enter the same password again.” | 是 | 无 | 为空时提示“Confirm your password.”；与密码不一致时提示“The passwords do not match.” |
 
@@ -558,6 +558,7 @@
 | 密码输入框占位 | “Password” | 始终 |
 | 密码输入框下方说明 | “Enter your password.” | 登录页 |
 | 密码输入框下方说明 | “Create your password.” | 注册页 |
+| 手机号或邮箱输入框下方说明 | “Already linked to your account.” | 注册页，游客账号已有手机号或已绑定邮箱 |
 | 确认密码输入框占位 | “Confirm password” | 注册页 |
 | 确认密码输入框下方说明 | “Enter the same password again.” | 注册页 |
 | 密码显示按钮的读屏文字 | “Show password” | 密码隐藏时 |
