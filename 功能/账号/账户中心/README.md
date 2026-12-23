@@ -173,26 +173,27 @@
 1. 读取验证状态期间显示“Checking SMS verification…”；读取失败时显示错误提示和 **Retry**，点击后重新读取。
 2. 账号的手机号已验证：显示“Your phone number is verified and linked.”和 **Done**，点击关闭弹窗。
 3. 站点不能发送短信：显示“SMS verification is currently unavailable. Please try again later.”。
-4. 当前会话中有已发出、未过期、未使用的校验码（例如玩家关闭弹窗后重新打开），并且账号还没有手机号，或校验码就是发到账号手机号的：直接进入填写校验码的步骤。
+4. 当前会话中有已发出、未过期、未使用的校验码（例如玩家关闭弹窗后重新打开），并且发出之后账号的手机号没有变，或校验码就是发到账号现有手机号的：直接进入填写校验码的步骤。
 5. 其他情况：进入填写手机号的步骤。
 
 填写手机号的规则如下：
 
 - 手机号奖励可以通过验证获得时，顶部显示“Get a {amount} bonus once your number is verified.”，`{amount}` 为奖励金额。
 - 账号还没有手机号时，说明为“US mobile number. Verification links this number to your account.”，玩家输入号码。
-- 账号已有手机号（用手机号注册，或运营在后台设置）时，说明为“Verify your existing login number below. Contact support to change it.”，输入框自动填入该号码且不能修改。已保存的号码不是有效的美国号码时，输入框为空且不能修改，玩家无法发送校验码。
+- 账号已有手机号但没有验证过（用手机号注册，或运营在后台设置）时，说明为“Verify your login number. You can change it before sending the code.”，输入框自动填入该号码，玩家可以改成其他号码。已保存的号码不是有效的美国号码时，输入框为空。
+- 玩家填写其他号码时，新号码验证成功后才替换原号码；在那之前，玩家仍用原号码和密码登录。
 - 字段如下：
 
 | 字段 | 说明 | 必填 | 默认值 | 取值范围与校验 |
 | --- | --- | --- | --- | --- |
-| **Phone** | 美国手机号，输入框前固定显示美国国旗（读屏标签“United States”）和“+1” | 是 | 空；账号已有美国手机号时为该号码 | 最多 18 个字符；输入时自动去掉空格、括号、点和连字符，输入以 1 或 +1 开头的 11 位号码时只保留后 10 位；不是有效的美国号码（包括带分机号）时提示“Enter a valid US phone number.” |
+| **Phone** | 美国手机号，输入框前固定显示美国国旗（读屏标签“United States”）和“+1” | 是 | 空；账号已有美国手机号时为该号码，可以修改 | 最多 18 个字符；输入时自动去掉空格、括号、点和连字符，输入以 1 或 +1 开头的 11 位号码时只保留后 10 位；不是有效的美国号码（包括带分机号）时提示“Enter a valid US phone number.” |
 
 玩家点击 **Send code** 后，系统按以下顺序检查，遇到第一个不满足的条件即拒绝，提示显示在表单下方：
 
 1. 账号被封禁登录：“Account login is frozen”。
 2. 号码不是有效的美国号码：“Enter a valid United States phone number”。
 3. 站点不能发送短信：“SMS verification is currently unavailable. Please try again later.”。
-4. 账号已有另一个手机号：“A different login phone number is already linked. Contact support to change it.”。
+4. 账号已有另一个验证过的手机号：“A different login phone number is already linked. Contact support to change it.”。
 5. 账号的手机号已验证：“This phone number is already verified.”。
 6. 号码已属于其他账号：“Phone number is already registered”。提示下方显示 **Log in with this number**，点击后弹窗关闭，玩家端打开登录注册弹窗，用这个号码接收校验码登录，见[注册与登录](../注册与登录/README.md) R18。
 7. 超过发送限制：“Too many SMS requests. Wait before requesting another code.”。限制如下：
@@ -222,7 +223,7 @@
 
 - **Verify and link**：提交校验码。
 - **Resend code**：发送后 60 秒内显示倒计时，之后点击按上面的发送规则重新发送。
-- **Use a different number**：只在账号还没有手机号时显示，点击回到填写手机号的步骤。
+- **Use a different number**：点击回到填写手机号的步骤。
 
 玩家点击 **Verify and link** 后，系统按以下顺序检查，提示显示在表单下方：
 
@@ -232,7 +233,7 @@
 4. 已经输错 5 次：“Too many incorrect attempts. Request a new code.”。
 5. 校验码错误：错误次数加 1。第 5 次输错时提示“Too many incorrect attempts. Request a new code.”，否则提示“The code is incorrect or no longer valid.”。
 6. 再次检查发送规则第 4 至 6 条。
-7. 全部通过后，系统把号码保存为账号已验证的手机号，校验码作废。玩家之后可以用此手机号和短信校验码登录，设置登录密码后也可以用密码登录；游客账号设置密码见 R9。
+7. 全部通过后，系统把号码保存为账号已验证的手机号，替换原来没有验证过的号码，校验码作废。玩家之后可以用此手机号和短信校验码登录，设置登录密码后也可以用密码登录；游客账号设置密码见 R9。
 
 验证成功后，玩家端刷新设置，关闭弹窗，提示“Phone number verified and linked”。**Phone** 行显示“Verified”；手机号奖励可领取时，行右侧显示 **Claim**，玩家端不自动领取（R10）。验证已成功但刷新设置失败时，弹窗中显示“Unable to load your settings”。
 
@@ -614,7 +615,7 @@
 | 手机号弹窗 | “SMS verification is currently unavailable. Please try again later.” | 站点不能发送短信 |
 | 手机号奖励提示 | “Get a {amount} bonus once your number is verified.” | 手机号奖励可以获得 |
 | 手机号说明 | “US mobile number. Verification links this number to your account.” | 账号没有手机号 |
-| 手机号说明 | “Verify your existing login number below. Contact support to change it.” | 账号已有手机号 |
+| 手机号说明 | “Verify your login number. You can change it before sending the code.” | 账号已有手机号，还没有验证 |
 | 手机号字段 | “Phone” | 填写手机号步骤 |
 | 国旗（读屏） | “United States” | 填写手机号步骤 |
 | 手机号校验提示 | “Enter a valid US phone number.” | 不是有效的美国号码 |
@@ -667,7 +668,6 @@
 | 绑定邮箱第二步点击 **Resend code** 失败时，错误提示挂在已隐藏的邮箱输入框上，玩家看不到任何提示，倒计时也不开始 | 未决定 |
 | 设置读取失败后点击 **Retry** 再次失败时，提示“Unable to save. Please try again.”，说的是保存而不是读取 | 未决定 |
 | 同一种手机号格式错误有三种文案：设置页和提现弹窗为“Enter a valid US phone number.”，登录注册弹窗为“Enter a valid US phone number. Canadian and other +1 numbers are not supported.”，系统返回“Enter a valid United States phone number” | 未决定 |
-| 账号已保存的手机号不是有效的美国号码时，手机号弹窗的输入框为空且不能修改，玩家无法验证，也就无法提现 | 未决定 |
 | 玩家端没有提现密码功能，设置页的 **Withdrawal password** 行始终显示“Unavailable”，打开后只有“Withdrawal password setup is not available yet.” | 设置页不显示这一行 |
 | 账户页快捷入口 **Rewards** 打开 Promotions 页 `/promotions`，与奖励记录页 `/account/rewards`（标题“Rewards history”）名称相近，容易混淆 | 未决定 |
 | 修改邮箱的确认链接或验证链接无效、过期时，浏览器回到设置页，但设置页不显示任何错误 | 未决定 |
