@@ -86,9 +86,9 @@
 
 | 字段 | 说明 | 必填 | 默认值 | 取值范围与校验 |
 | --- | --- | --- | --- | --- |
-| 手机号 | 手机号方式时显示；占位“Phone number”，下方说明“Enter your 10-digit US phone number.” | 是 | 无 | 输入框前固定显示美国国旗和“+1”，最多 18 个字符；去掉空格、括号、点和连字符后是以 1 或 +1 开头的 11 位号码时，输入框只保留后 10 位；须为有效的美国号码且不带分机号，否则提示“Enter a valid US phone number. Canadian and other +1 numbers are not supported.” |
-| 邮箱 | 邮箱方式时显示；占位“Email address”，下方说明“Enter your email address.” | 是 | 无 | 首尾空格不计；格式不正确时提示“Enter a valid email address, such as name@example.com.” |
-| 密码 | 占位“Password”，下方说明“Enter your password.” | 是 | 无 | 为空时提示“Enter your password.”；右侧的眼睛按钮切换明文显示，读屏文字为“Show password”或“Hide password” |
+| 手机号 | 手机号方式时显示；占位“Phone number”，下方说明“Enter your 10-digit US phone number” | 是 | 无 | 输入框前固定显示美国国旗和“+1”，最多 18 个字符；去掉空格、括号、点和连字符后是以 1 或 +1 开头的 11 位号码时，输入框只保留后 10 位；须为有效的美国号码且不带分机号，否则提示“Enter a valid US phone number. Canadian and other +1 numbers are not supported.” |
+| 邮箱 | 邮箱方式时显示；占位“Email address”，下方说明“Enter your email address” | 是 | 无 | 首尾空格不计；格式不正确时提示“Enter a valid email address, such as name@example.com.” |
+| 密码 | 占位“Password”，下方说明“Enter your password” | 是 | 无 | 为空时提示“Enter your password.”；右侧的眼睛按钮切换明文显示，读屏文字为“Show password”或“Hide password” |
 
 登录流程如下：
 
@@ -122,8 +122,8 @@
 | --- | --- | --- | --- | --- |
 | 手机号 | 手机号方式时显示；占位和说明同登录页，说明右侧是 **Use email** | 是 | 无；游客账号已有验证过的手机号时为该号码，不能修改，下方说明换成“Already linked to your account” | 规则同登录页 |
 | 邮箱 | 邮箱方式时显示；占位和说明同登录页，说明右侧是 **Use phone** | 是 | 无；游客账号已绑定邮箱时为该邮箱，不能修改，下方说明同上 | 规则同登录页 |
-| 密码 | 占位“Password”，下方说明“Create your password.” | 是 | 无 | 8 至 128 个字符（含两端）；少于 8 个时提示“Use a password with at least 8 characters.”，超过 128 个时提示“Use a password with no more than 128 characters.” |
-| 确认密码 | 占位“Confirm password”，下方说明“Enter the same password again.” | 是 | 无 | 为空时提示“Confirm your password.”；与密码不一致时提示“The passwords do not match.” |
+| 密码 | 占位“Password”，下方说明“Create your password” | 是 | 无 | 8 至 128 个字符（含两端）；少于 8 个时提示“Use a password with at least 8 characters.”，超过 128 个时提示“Use a password with no more than 128 characters.” |
+| 确认密码 | 占位“Confirm password”，下方说明“Enter the same password again” | 是 | 无 | 为空时提示“Confirm your password.”；与密码不一致时提示“The passwords do not match.” |
 
 注册页的其他内容如下：
 
@@ -137,7 +137,7 @@
 2. 提交期间按钮显示加载状态，弹窗不能关闭。正在创建游客账号时，等创建有了结果再注册。地区准入拦截，或查询当前账号没有得到应答时，不注册，提示原因。
 3. 当前是游客账号时，系统按 R4 校验后，把手机号或邮箱和密码保存到这个账号，账号成为正式账号（R8），当前登录保持不变。
 4. 没有玩家账号时，注册请求附带玩家端保存的邀请码、推广渠道和广告点击信息；系统按 R4 校验，创建正式账号并按 R5 初始化。
-5. 注册成功后，玩家端重新读取账号并关闭所有弹窗，同一浏览器的其他标签页同时更新。注册已经成功而玩家端没有收到应答时，玩家用同样的手机号或邮箱和密码再次提交，按注册成功处理。确认当前账号就是刚注册的账号后，玩家端打开注册成功弹窗：图标、“You're all set!”、“You can now log in with your password on any device.”和 **Get Started**，玩家点击 **Get Started** 关闭弹窗。当前是其他账号时，不打开注册成功弹窗。
+5. 注册成功后，玩家端重新读取账号并关闭所有弹窗，同一浏览器的其他标签页同时更新。注册已经成功而玩家端没有收到应答时，玩家用同样的手机号或邮箱和密码再次提交，按注册成功处理。确认当前账号就是刚注册的账号后，玩家端打开注册成功弹窗：图标、“You're all set!”、“You can now log in on any device.”和 **Get Started**，玩家点击 **Get Started** 关闭弹窗。当前是其他账号时，不打开注册成功弹窗。
 
 注册规则如下：
 
@@ -562,15 +562,15 @@
 | 弹窗标题 | “Sign Up” | 注册页签 |
 | 手机号输入框占位 | “Phone number” | 手机号方式 |
 | 手机号输入框前缀 | “+1” | 手机号方式 |
-| 手机号输入框下方说明 | “Enter your 10-digit US phone number.” | 手机号方式 |
+| 手机号输入框下方说明 | “Enter your 10-digit US phone number” | 手机号方式 |
 | 邮箱输入框占位 | “Email address” | 邮箱方式 |
-| 邮箱输入框下方说明 | “Enter your email address.” | 邮箱方式 |
+| 邮箱输入框下方说明 | “Enter your email address” | 邮箱方式 |
 | 密码输入框占位 | “Password” | 始终 |
-| 密码输入框下方说明 | “Enter your password.” | 登录页 |
-| 密码输入框下方说明 | “Create your password.” | 注册页 |
+| 密码输入框下方说明 | “Enter your password” | 登录页 |
+| 密码输入框下方说明 | “Create your password” | 注册页 |
 | 手机号或邮箱输入框下方说明 | “Already linked to your account” | 注册页，游客账号已有验证过的手机号或已绑定邮箱 |
 | 确认密码输入框占位 | “Confirm password” | 注册页 |
-| 确认密码输入框下方说明 | “Enter the same password again.” | 注册页 |
+| 确认密码输入框下方说明 | “Enter the same password again” | 注册页 |
 | 密码显示按钮的读屏文字 | “Show password” | 密码隐藏时 |
 | 密码显示按钮的读屏文字 | “Hide password” | 密码显示时 |
 | 登录页提交按钮 | “Log In” | 登录页 |
@@ -647,7 +647,7 @@
 | 弹窗底部按钮 | “Retry” | 游客账号创建失败且可以重试 |
 | 弹窗标题下方 | R7 表格中的 10 条提示 | 游客账号创建失败 |
 | 注册成功弹窗标题 | “You're all set!” | 注册成功 |
-| 注册成功弹窗说明 | “You can now log in with your password on any device.” | 注册成功 |
+| 注册成功弹窗说明 | “You can now log in on any device.” | 注册成功 |
 | 注册成功弹窗按钮 | “Get Started” | 注册成功 |
 | 页头登录按钮 | “log in” | 没有玩家账号；主页头的按钮把每个单词的首字母显示为大写，游戏厂家列表页和第三方游戏页的按钮按原文小写显示 |
 | 账户页按钮 | “Switch account” | 游客账号 |
