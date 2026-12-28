@@ -380,7 +380,7 @@ VIP 俱乐部是平台统一的 VIP 等级体系，整套配置只有一份，�
 - 月奖励在 **每月几日（1～28）** 指定的那一天的领取窗口内领取，每个自然月一次。
 - 金额按领取时玩家所在的等级和当前配置计算，充值按当月统计（R11）。没有等级的玩家不能领取。
 - 运营关闭周奖励或月奖励开关并保存后，玩家立即不能领取，状态显示为“Paused”；重新打开后，只在原窗口的剩余时间内恢复领取，窗口不延长。
-- 不在领取窗口内时，奖励显示下一次窗口的开始时间（“Opens {date}”）。窗口结束时没有领取的，这一期不补发。
+- 不在领取窗口内时，奖励显示下一次窗口的开始时间（“Opens {date}”）。玩家没有等级，或当前等级的这项奖励为 0 时，不显示开始时间（R13）。窗口结束时没有领取的，这一期不补发。
 
 ### R10 投注返现
 
@@ -407,6 +407,8 @@ VIP 俱乐部是平台统一的 VIP 等级体系，整套配置只有一份，�
 5. 到账金额为 0 时，系统拒绝领取，不记录领取；玩家在窗口结束前充值达到门槛后仍可领取。
 
 按比例领取后，玩家之后再充值也不补发差额。
+
+充值全额门槛大于 0、未达标免费领取比例小于 100，且全额金额大于 0 的奖励称为有充值门槛的奖励。玩家端只对这类奖励显示充值条件和按比例领取的内容（R13、R14）。
 
 系统按以下顺序校验，遇到第一个不满足的条件即拒绝；玩家端显示“The reward could not be confirmed. Refresh to check its status before trying again.”并重新加载数据：
 
@@ -469,7 +471,7 @@ VIP 俱乐部是平台统一的 VIP 等级体系，整套配置只有一份，�
 2. 等级条：最多 5 个等级徽章，以当前等级为中心，每个下方标注“VIP {level}”，当前等级突出显示。玩家点击徽章打开全部等级页 `/vip-club/levels?level={level}`，读屏文字为“View VIP {level} benefits”。等级条列出打开 **允许新玩家升入** 的等级和玩家当前的等级。
 3. 升级进度：标题为“Next VIP {level}”和下一等级的徽章，已是最高等级时为“Highest VIP level”；右侧为“Both required”。下方两行“Deposits”和“Eligible wagers”分别显示累计充值和累计有效投注对下一等级门槛的进度，格式为“{amount} / {goal}”（USD）和进度条。门槛为 0 时进度条满格；没有下一等级时不显示“/ {goal}”。玩家没有等级、还没有充值过（没有净额大于 0 的充值记录），且下一等级的累计充值门槛为 0 时，“Deposits”行的进度条为空，下方显示“Complete your first deposit to meet this requirement.”。
 4. 保级进度：玩家有等级或 VIP 俱乐部停用时显示。标题“Keep VIP {level}”（没有等级时为“—”），一行“Eligible wagers”显示本周期的有效投注和当前等级的保级流水“{amount} / {goal}”，下方“Review: {date}”为周期结束日期（R7）。
-5. 奖励区：标题“Rewards”，依次为“Level-up”“Weekly”“Monthly”“Cashback”四行，规则见下文；底部说明“Free-portion claims are final; later deposits do not top them up.”。
+5. 奖励区：标题“Rewards”，依次为“Level-up”“Weekly”“Monthly”“Cashback”四行，规则见下文；四行中有充值门槛（R11）的奖励时，底部显示说明“Free-portion claims are final; later deposits do not top them up.”。
 6. 提现额度：标题“Today’s withdrawals”，左侧显示“{remaining}/{limit}”和“left”（剩余次数和次数上限），右侧显示“{remaining} / {limit}”和“left”（剩余金额和金额上限，USD）。玩家没有等级，或当天有未占用额度的历史链上提现时（见[提现](../../资金/提现/README.md) R8），两处都显示“—”。下方 **All Levels** 打开全部等级页。
 7. **Rules** 和 **Contact support**（R16）。
 
@@ -479,13 +481,14 @@ VIP 俱乐部是平台统一的 VIP 等级体系，整套配置只有一份，�
 
 | 情况 | 右侧显示 |
 | --- | --- |
-| 没有这项奖励 | “Unavailable”。VIP 俱乐部启用、玩家没有等级、没有可显示的升级奖励，且下一等级的升级奖励大于 0 时，**Level-up** 行改为“Up to {amount} after reaching VIP {level}” |
+| **Level-up** 行没有可显示的升级奖励 | VIP 俱乐部启用时：已是最高等级，显示“Highest VIP level”；玩家没有等级且下一等级的升级奖励大于 0，显示“Up to {amount} after reaching VIP {level}”；玩家有等级、下一等级的升级奖励大于 0，且系统没有为玩家生成过这一等级或更高等级的升级奖励，显示“Reach VIP {level} to claim”。其他情况显示“Unavailable” |
+| **Weekly**、**Monthly**、**Cashback** 的状态为没有可领奖励，且玩家没有等级或当前等级没有这项奖励 | “Reach VIP {level} to claim”，`{level}` 为高于当前等级、有这项奖励的最低等级。没有这样的等级时，显示状态名称“No reward to claim” |
 | 已领取 | “Claimed”和“{amount} credited” |
-| 可领取 | 可领取金额、“Full {amount} · by {date}”（全额金额和窗口结束时间）和 **Details** |
+| 可领取 | 可领取金额、“Closes {date}”（窗口结束时间）和 **Details**。有充值门槛时，“Closes {date}”改为“Full {amount} · by {date}”（全额金额和窗口结束时间） |
 | 未开始 | “Opens {date}”，`{date}` 为窗口开始时间 |
 | 其他状态 | 状态名称，见下表 |
 
-有奖励的行可以点击，打开奖励详情页（R14），读屏文字为“View {type} reward details”；没有奖励的行不能点击。
+玩家点击一行打开奖励详情页（R14），读屏文字为“View {type} reward details”。没有可显示的升级奖励的 **Level-up** 行，以及显示“Reach VIP {level} to claim”的行不能点击。
 
 **Level-up** 行只显示一份升级奖励，按以下顺序选取：
 
@@ -502,15 +505,16 @@ VIP 俱乐部是平台统一的 VIP 等级体系，整套配置只有一份，�
 | --- | --- | --- |
 | 已领取 | “Claimed” | 本周期已领取 |
 | 可领取 | “Available” | 在窗口内且金额大于 0 |
-| 未开始 | “Not open yet” | 窗口还没开始 |
+| 未开始 | “Not open yet” | 窗口还没开始，且玩家的等级有这项奖励 |
 | 已过期 | “Expired” | 升级奖励的窗口已结束且没有领取 |
 | 已暂停 | “Paused” | VIP 俱乐部停用，或周奖励、月奖励开关关闭 |
-| 金额为 0 | “Deposit requirement not met” | 按当前充值计算的金额为 0 |
+| 充值未达标 | “Deposit requirement not met” | 按当前充值计算的金额为 0，充值达到门槛后大于 0 |
+| 没有可领奖励 | “No reward to claim” | 玩家没有等级；或玩家等级的这项奖励为 0；或充值达到门槛后金额仍为 0，例如前一个业务日没有有效投注、返现不足 0.01 USD |
 | 账号受限 | “Account restricted” | 账号已被封禁 |
 | 不满足标签 | “Not eligible” | 不满足领奖标签条件 |
 | 币种不可用 | “Reward currency unavailable” | 奖励币种的状态不是“正常” |
 | 钱包不可用 | “Reward wallet unavailable” | 玩家的奖励币种钱包状态不是“正常” |
-| 不可用 | “Unavailable” | 其他原因，例如没有等级、还没有生效的返现规则、USD 折算未完成 |
+| 不可用 | “Unavailable” | 其他原因，例如还没有生效的返现规则、USD 折算未完成 |
 
 ### R14 奖励详情和领取
 
@@ -527,31 +531,36 @@ VIP 俱乐部是平台统一的 VIP 等级体系，整套配置只有一份，�
 
 - 左上角“VIP {level}”，为奖励所属的等级；旁边在已领取时显示“Claimed”，否则显示窗口开始日期。
 - 标题：未领取的周奖励、月奖励和投注返现显示状态名称（R13），可领取时周奖励和月奖励显示“Available now”，投注返现显示“Available today”；已领取的奖励和升级奖励显示奖励名称“Weekly reward”“Monthly reward”“Cashback reward”或“Level-up reward”。
-- 金额：未领取的周奖励和月奖励显示全额金额；其他显示已到账金额或可领取金额。
-- 底部：已领取时显示“Bonus credited · {date}”（领取日期）；未领取的投注返现显示“{percent}% of {amount} full cashback”（当前可领比例和全额返现）；未领取的升级奖励显示“Opens {date}”（窗口开始日期）。
+- 金额：未领取的周奖励、月奖励和未开始的升级奖励显示全额金额；没有可领奖励的投注返现和升级奖励显示 0；其他显示已到账金额或可领取金额。
+- 底部：已领取时显示“Bonus credited · {date}”（领取日期）；未领取的投注返现有充值门槛且可领比例已知时，显示“{percent}% of {amount} full cashback”（当前可领比例和全额返现）。
 
-未领取的周奖励和月奖励显示以下内容：
+横幅下方显示领取时间：
+
+- 未开始时显示“Opens {date}”（窗口开始时间）。
+- 窗口开始后，未领取的周奖励、月奖励和投注返现显示“Closes {date}”（窗口结束时间）；升级奖励的窗口结束时间在“Reward Details”中显示。
+- 已领取、已暂停和没有可领奖励时不显示。
+
+未领取的周奖励和月奖励显示以下内容，除领取按钮外都只在有充值门槛时显示：
 
 1. “Requirements”：“Deposits this month”行显示当月充值对本月充值全额门槛的进度；“Eligible wagers”行显示玩家的累计有效投注对此等级累计有效投注门槛的进度。
 2. “Unlock The Full Reward”：“Full reward”和全额金额。
-3. 充值按钮：奖励为可领取或“Deposit requirement not met”、充值还没达到门槛、全额金额大于 0 时显示，文字为“Deposit {amount}”（`{amount}` 为差额，USD），差额未知时为“Deposit to unlock the full reward”；点击打开充值页 `/account/deposit`。
+3. 充值按钮：奖励为可领取或“Deposit requirement not met”，且充值还没达到门槛时显示，文字为“Deposit {amount}”（`{amount}` 为差额，USD），差额未知时为“Deposit to unlock the full reward”；点击打开充值页 `/account/deposit`。
 4. 只能按比例领取时（可领取且比例大于 0、小于 100%），显示分隔文字“OR”和“Free portion  {percent}%”及可领取金额。
 5. 领取按钮：可领取时为“Claim Bonus”，否则显示状态名称且不可点击。
 6. 只能按比例领取时，按钮下方说明“Free-portion claims are final; later deposits do not top them up.”。
 
 未领取的投注返现显示以下内容：
 
-1. “Closes {date}”（窗口结束时间）。
-2. “Yesterday’s Cashback”：“Eligible wagers”（前一个业务日的有效投注）、“VIP {level} rate”（返现比例，例如 1%）和“Full cashback”（全额返现）。
-3. “Unlock The Full Amount”：充值行“Deposits today”显示当天充值对每日充值全额门槛的进度；还差充值时下方显示“{amount} more in deposits {period} to qualify”，`{period}` 为“today”。
-4. 领取按钮：可领取时为“Claim {amount}”（可领取金额），否则显示状态名称且不可点击。
-5. 只能按比例领取时，说明“This claim is final. No top-up after later deposits”。
-6. 条件同周奖励的充值按钮：只能按比例领取时先显示“OR”，再显示“Deposit {amount} for full cashback”（差额未知时为“Deposit to unlock the full reward”）和说明“Return here to claim {amount}”（全额返现）。
+1. “Yesterday’s Cashback”：“Eligible wagers”（前一个业务日的有效投注）和“VIP {level} rate”（返现比例，例如 1%）；有充值门槛时还显示“Full cashback”（全额返现）。
+2. 有充值门槛时显示“Unlock The Full Amount”：充值行“Deposits today”显示当天充值对每日充值全额门槛的进度；还差充值时下方显示“{amount} more in deposits {period} to qualify”，`{period}` 为“today”。
+3. 领取按钮：可领取时为“Claim {amount}”（可领取金额），否则显示状态名称且不可点击。
+4. 只能按比例领取时，说明“This claim is final. No top-up after later deposits”。
+5. 充值按钮的显示条件同周奖励：只能按比例领取时先显示“OR”，再显示“Deposit {amount} for full cashback”（差额未知时为“Deposit to unlock the full reward”）和说明“Return here to claim {amount}”（全额返现）。
 
 升级奖励和已领取的奖励显示以下内容：
 
-1. “Reward Details”：“Level reached”（“VIP {level}”）、“Reward”（金额）、“Portion received”（已领取）或“Available portion”（未领取）为比例，“Credited”（领取时间）或“Claim by”（窗口结束时间）。
-2. 未领取的升级奖励显示领取区：说明“Deposit {amount} this month to receive the full reward. Otherwise, {percent}% is available, subject to eligibility.”（`{amount}` 为本月充值全额门槛，`{percent}` 为未达标免费领取比例）、“Free-portion claims are final; later deposits do not top them up.”，以及按钮“Claim reward”（不可领取时显示状态名称且不可点击）。
+1. “Reward Details”：“Level reached”（“VIP {level}”）、“Reward”（金额），以及“Credited”（领取时间）或“Claim by”（窗口结束时间）。有充值门槛时还显示比例“Portion received”（已领取）或“Available portion”（未领取，未知时为“—”）；已领取的奖励按领取时的设置判断有没有充值门槛。
+2. 未领取的升级奖励显示按钮“Claim reward”，不可领取时显示状态名称且不可点击。有充值门槛时，按钮上方显示说明“Deposit {amount} this month to receive the full reward. Otherwise, {percent}% is available, subject to eligibility.”（`{amount}` 为本月充值全额门槛，`{percent}` 为未达标免费领取比例）和“Free-portion claims are final; later deposits do not top them up.”。
 3. 升级奖励显示“Upgrade”：升级前后的徽章和“VIP {level}”（升级前没有等级时为 VIP 0），以及“Reached {date}”（升级时间）。
 
 领取流程如下：
@@ -623,7 +632,7 @@ VIP 俱乐部页和奖励详情页底部提供规则入口和客服入口。
 | 奖励记录页 `/account/rewards?type=vipReward` | 页头 **History** | 类型为 VIP reward 的奖励记录，见[奖励记录](../奖励记录/README.md) |
 | 充值页 `/account/deposit` | 奖励详情页的充值按钮 | 见[充值](../../资金/充值/README.md) |
 | 登录注册弹窗 | **Log In** | 登录或注册 |
-| 设计预览页 `/vip-club/preview` | 只在开发人员本机运行的开发版本中直接打开链接；部署到 dev、staging 和生产的版本都显示页面不存在 | 供开发和设计人员核对界面：用固定的示例数据显示 VIP 俱乐部页、全部等级页和各类奖励详情页；地址参数 `page` 选择页面（`overview`、`levels`、`upgrade`、`weekly`、`monthly`、`cashback`），`scenario` 选择示例情形（`design`、`pending`、`full`、`zero-free`、`unknown`、`long`、`claim-error`、`error`、`loading`）；领取只改变页面上的示例数据，不发出请求 |
+| 设计预览页 `/vip-club/preview` | 只在开发人员本机运行的开发版本中直接打开链接；部署到 dev、staging 和生产的版本都显示页面不存在 | 供开发和设计人员核对界面：用固定的示例数据显示 VIP 俱乐部页、全部等级页和各类奖励详情页；地址参数 `page` 选择页面（`overview`、`levels`、`upgrade`、`weekly`、`monthly`、`cashback`），`scenario` 选择示例情形（`design`、`pending`、`full`、`zero-free`、`untiered`、`untiered-pending`、`no-reward`、`unknown`、`long`、`claim-error`、`error`、`loading`）；领取只改变页面上的示例数据，不发出请求 |
 | VIP 配置 | **会员管理 > VIP 配置**；打开 `/admin/users/vip-level` 也跳转到这里的 **基础与领取时间** 页签 | 页面标题“VIP 配置”，页签 **基础与领取时间**（R2）、**等级与权益**（R3）、**奖励记录**（R5），页签记录在页面地址中；顶部说明“返现按领取业务日成功入款判断全额资格；返现配置保存后立即生效，已领取的返现不变。” |
 | VIP 奖励明细弹窗 | 奖励记录列表的 **奖励明细** | 一笔奖励的计算依据（R5） |
 | **修改VIP等级** 弹窗 | 会员详情 | 手动修改玩家的等级，见[会员详情](../../会员运营/会员详情/README.md) |
@@ -637,9 +646,9 @@ VIP 俱乐部页和奖励详情页底部提供规则入口和客服入口。
 | 读取失败 | 读取 VIP 数据失败 | 显示“VIP details could not be loaded. Please try again.”和 **Retry**；已有数据时内容保留 |
 | 活动停用 | VIP 俱乐部为停用状态 | 内容上方显示“The VIP activity is currently paused.”；奖励状态为“Paused”，领取按钮不可点击 |
 | 奖励不存在 | 奖励详情页找不到这项奖励 | “This reward is not available for this account.” |
-| 未开始 | 奖励的领取窗口还没开始 | 奖励行显示“Opens {date}”；详情页按钮显示“Not open yet”，不可点击 |
+| 未开始 | 奖励的领取窗口还没开始 | 奖励行和详情页显示“Opens {date}”；详情页按钮显示“Not open yet”，不可点击 |
 | 已过期 | 升级奖励的窗口已结束且没有领取 | 奖励区不显示；详情页按钮显示“Expired”，不可点击 |
-| 不能领取 | 金额为 0、账号受限、不满足标签、币种或钱包不可用 | 奖励行和按钮显示状态名称（R13），按钮不可点击 |
+| 不能领取 | 充值未达标、没有可领奖励、账号受限、不满足标签、币种或钱包不可用 | 奖励行和按钮显示状态名称（R13），按钮不可点击 |
 | 领取中 | 玩家点击领取按钮后 | 按钮显示加载状态 |
 | 领取成功 | 系统发放奖励，或返回同一周期的首次结果 | 弹出领取成功弹窗，奖励显示为已领取 |
 | 领取失败 | 系统拒绝或没有给出明确结果 | 显示“The reward could not be confirmed. Refresh to check its status before trying again.”，页面重新加载数据 |
@@ -688,13 +697,15 @@ VIP 俱乐部页和奖励详情页底部提供规则入口和客服入口。
 | 奖励区标题 | “Rewards” | 始终 |
 | 奖励类型 | “Level-up”“Weekly”“Monthly”“Cashback” | 始终 |
 | 奖励行 | “Up to {amount} after reaching VIP {level}” | 没有等级且下一等级的升级奖励大于 0 |
+| 奖励行 | “Reach VIP {level} to claim” | 玩家升到更高的等级才有这项奖励，见 R13 |
 | 奖励行 | “{amount} credited” | 已领取 |
 | 奖励行 | “Opens {date}” | 未开始 |
-| 奖励行 | “Full {amount} · by {date}” | 可领取 |
+| 奖励行 | “Closes {date}” | 可领取，没有充值门槛 |
+| 奖励行 | “Full {amount} · by {date}” | 可领取，有充值门槛 |
 | 奖励行按钮 | “Details” | 可领取 |
 | 奖励行读屏文字 | “View {type} reward details” | 有奖励 |
-| 奖励状态 | “Claimed”“Available”“Not open yet”“Expired”“Paused”“Deposit requirement not met”“Account restricted”“Not eligible”“Reward currency unavailable”“Reward wallet unavailable”“Unavailable” | 见 R13 |
-| 奖励区和详情页说明 | “Free-portion claims are final; later deposits do not top them up.” | 奖励区始终；详情页见 R14 |
+| 奖励状态 | “Claimed”“Available”“Not open yet”“Expired”“Paused”“Deposit requirement not met”“No reward to claim”“Account restricted”“Not eligible”“Reward currency unavailable”“Reward wallet unavailable”“Unavailable” | 见 R13 |
+| 奖励区和详情页说明 | “Free-portion claims are final; later deposits do not top them up.” | 有充值门槛，见 R13 和 R14 |
 | 提现额度标题 | “Today’s withdrawals” | 始终 |
 | 提现额度 | “left” | 始终 |
 | 提现额度链接 | “All Levels” | VIP 俱乐部页 |
@@ -707,22 +718,23 @@ VIP 俱乐部页和奖励详情页底部提供规则入口和客服入口。
 | 详情页横幅 | “Available today” | 可领取的投注返现 |
 | 详情页横幅 | “Level-up reward”“Weekly reward”“Monthly reward”“Cashback reward” | 已领取的奖励和升级奖励 |
 | 详情页横幅 | “Bonus credited · {date}” | 已领取 |
-| 详情页横幅 | “{percent}% of {amount} full cashback” | 未领取的投注返现 |
-| 周奖励、月奖励区块标题 | “Requirements” | 未领取 |
+| 详情页横幅 | “{percent}% of {amount} full cashback” | 未领取的投注返现，有充值门槛 |
+| 领取时间 | “Opens {date}” | 未开始 |
+| 领取时间 | “Closes {date}” | 窗口开始后未领取的周奖励、月奖励和投注返现 |
+| 周奖励、月奖励区块标题 | “Requirements” | 未领取，有充值门槛 |
 | 充值进度行 | “Deposits this month” | 按当月统计充值 |
 | 充值进度行 | “Deposits today” | 按当天统计充值 |
-| 区块标题 | “Unlock The Full Reward” | 未领取的周奖励和月奖励 |
-| 全额奖励 | “Full reward” | 未领取的周奖励和月奖励 |
+| 区块标题 | “Unlock The Full Reward” | 未领取的周奖励和月奖励，有充值门槛 |
+| 全额奖励 | “Full reward” | 未领取的周奖励和月奖励，有充值门槛 |
 | 充值按钮 | “Deposit {amount}” | 周奖励、月奖励还差充值 |
 | 充值按钮 | “Deposit to unlock the full reward” | 还差充值且差额未知 |
 | 分隔文字 | “OR” | 只能按比例领取 |
 | 免费部分 | “Free portion  {percent}%” | 只能按比例领取 |
 | 领取按钮 | “Claim Bonus” | 周奖励、月奖励可领取 |
-| 投注返现窗口 | “Closes {date}” | 未领取的投注返现 |
 | 区块标题 | “Yesterday’s Cashback” | 未领取的投注返现 |
 | 返现比例 | “VIP {level} rate” | 未领取的投注返现 |
-| 全额返现 | “Full cashback” | 未领取的投注返现 |
-| 区块标题 | “Unlock The Full Amount” | 未领取的投注返现 |
+| 全额返现 | “Full cashback” | 未领取的投注返现，有充值门槛 |
+| 区块标题 | “Unlock The Full Amount” | 未领取的投注返现，有充值门槛 |
 | 充值差额 | “{amount} more in deposits {period} to qualify” | 投注返现还差充值，`{period}` 为“today”或“this month” |
 | 领取按钮 | “Claim {amount}” | 投注返现可领取 |
 | 投注返现说明 | “This claim is final. No top-up after later deposits” | 只能按比例领取 |
@@ -730,9 +742,11 @@ VIP 俱乐部页和奖励详情页底部提供规则入口和客服入口。
 | 充值说明 | “Return here to claim {amount}” | 投注返现还差充值 |
 | 区块标题 | “Reward Details” | 升级奖励和已领取的奖励 |
 | 明细行 | “Level reached”“Reward” | 升级奖励和已领取的奖励 |
-| 明细行 | “Portion received”“Credited” | 已领取 |
-| 明细行 | “Available portion”“Claim by” | 未领取 |
-| 升级奖励条件 | “Deposit {amount} this month to receive the full reward. Otherwise, {percent}% is available, subject to eligibility.” | 未领取的升级奖励 |
+| 明细行 | “Credited” | 已领取 |
+| 明细行 | “Claim by” | 未领取 |
+| 明细行 | “Portion received” | 已领取，有充值门槛 |
+| 明细行 | “Available portion” | 未领取，有充值门槛 |
+| 升级奖励条件 | “Deposit {amount} this month to receive the full reward. Otherwise, {percent}% is available, subject to eligibility.” | 未领取的升级奖励，有充值门槛 |
 | 领取按钮 | “Claim reward” | 升级奖励可领取 |
 | 区块标题 | “Upgrade” | 升级奖励 |
 | 升级时间 | “Reached {date}” | 升级奖励 |
@@ -770,8 +784,8 @@ VIP 俱乐部页和奖励详情页底部提供规则入口和客服入口。
 | 领取窗口不能跨过午夜，结束时刻不含且最晚为 23:59，每天 23:59 至 24:00 无法领取任何 VIP 奖励；默认窗口 00:00 至 23:59 也是如此 | 未决定 |
 | 系统拒绝领取时给出了具体原因（例如不在窗口内、不满足标签），玩家端一律显示“The reward could not be confirmed. Refresh to check its status before trying again.” | 未决定 |
 | **活动名称** 只在后台显示，玩家端始终显示固定的“VIP Club” | 未决定 |
-| 周奖励和月奖励详情页的“Requirements”显示“Eligible wagers”进度（累计有效投注对此等级累计有效投注门槛），系统领取时不校验投注 | 未决定 |
-| 按当前充值计算的金额为 0 时状态一律为“Deposit requirement not met”，包括投注返现前一天没有有效投注、基础奖励金额为 0 等与充值无关的情况 | 未决定 |
+| 有充值门槛时，周奖励和月奖励详情页的“Requirements”显示“Eligible wagers”进度（累计有效投注对此等级累计有效投注门槛），系统领取时不校验投注 | 未决定 |
+| 按当前充值计算的金额为 0 时状态一律为“Deposit requirement not met”，包括投注返现前一天没有有效投注、基础奖励金额为 0 等与充值无关的情况 | 已分开：充值达到门槛后能领到的显示“Deposit requirement not met”，其他显示“No reward to claim”（R13） |
 | **领奖标签条件** 选用的标签被停用或删除时，后台不提示也不阻止；之后所有玩家的 VIP 奖励都显示“Not eligible”，无法领取 | 未决定 |
 | 全部等级页的“Today’s withdrawals”显示玩家自己当天的剩余额度，不随选中的等级变化；玩家端看不到各等级的提现上限 | 未决定 |
 | 奖励详情页可以显示玩家以前领取过的奖励，但玩家端没有进入这些页面的入口，奖励区只显示当期的奖励 | 未决定 |
