@@ -5,7 +5,6 @@
 | 项目 | 内容 |
 | --- | --- |
 | 文档状态 | 已定稿 |
-| 文档负责人 | @Valliam |
 | Jira | 无 |
 | 玩家端入口 | 账户页 `/account`：底部导航栏的 **Account**；设置页 `/account/settings`：账户页的头像、名称和 **Settings**；奖励规则页 `/account/settings/rules`：设置页奖励横幅的 **Rules** |
 | 后台入口 | 无 |

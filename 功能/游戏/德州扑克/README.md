@@ -5,7 +5,6 @@
 | 项目 | 内容 |
 | --- | --- |
 | 文档状态 | 已定稿 |
-| 文档负责人 | @Valliam |
 | Jira | 无 |
 | 玩家端入口 | `/casino/games/texas`：侧边栏 **Bingo Poker**；`/casino/games/texas/{牌桌编号}`：在牌桌列表点击牌桌，直接打开链接会回到牌桌列表 |
 | 后台入口 | 无 |

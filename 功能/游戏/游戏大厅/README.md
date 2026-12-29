@@ -5,7 +5,6 @@
 | 项目 | 内容 |
 | --- | --- |
 | 文档状态 | 已定稿 |
-| 文档负责人 | @Valliam |
 | Jira | 无 |
 | 玩家端入口 | 首页 `/` 的游戏区；游戏列表页 `/game-providers`（侧边栏 **Game Providers**、游戏区的 **View All**）；`/casino/provider-games` |
 | 后台入口 | **游戏管理 > 第三方游戏** 的 **游戏展示** 页签 |

@@ -15,7 +15,7 @@ from urllib.parse import unquote
 FEATURE_DIR = "功能"
 SHARED_DOCS = {"功能/通用规则/README.md"}
 
-META_ROWS = ["文档状态", "文档负责人", "Jira", "玩家端入口", "后台入口", "核对基线"]
+META_ROWS = ["文档状态", "Jira", "玩家端入口", "后台入口", "核对基线"]
 DOC_STATUSES = {"草稿", "评审中", "已定稿"}
 SECTIONS = ["目标", "背景", "前提", "需求", "交互与界面", "问题与结论", "不做"]
 UI_SUBSECTIONS = ["页面与入口", "状态", "文案"]

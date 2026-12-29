@@ -5,7 +5,6 @@
 | 项目 | 内容 |
 | --- | --- |
 | 文档状态 | 已定稿 |
-| 文档负责人 | @Valliam |
 | Jira | 无 |
 | 玩家端入口 | 奖励记录页 `/account/rewards`：各活动页页头的 **History**、领取结果中的入口（见 R7），统计页的“Rewards received” |
 | 后台入口 | 无 |

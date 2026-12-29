@@ -5,7 +5,6 @@
 | 项目 | 内容 |
 | --- | --- |
 | 文档状态 | 已定稿 |
-| 文档负责人 | @Valliam |
 | Jira | 无 |
 | 玩家端入口 | Promotions 页 `/promotions`：底部导航栏的 **Promotions**；侧边栏的 **Promotions**；账户页快捷入口 **Rewards**；`/account/invite` 页面顶部的 **Rewards** 页签 |
 | 后台入口 | **内容管理 > 首页活动配置** 的 **Promotions 活动页** 页签 |
