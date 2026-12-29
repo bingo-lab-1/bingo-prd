@@ -5,7 +5,6 @@
 | 项目 | 内容 |
 | --- | --- |
 | 文档状态 | 已定稿 |
-| 文档负责人 | @Valliam |
 | Jira | 无 |
 | 玩家端入口 | 设置页 `/account/settings` 的奖励横幅和 **Email**、**Phone**、**Login password**、**Home screen app** 行；账户页 `/account` 的 **Settings** 入口；奖励规则页 `/account/settings/rules`；提现前的手机号验证弹窗；首页的安装 App 横幅 |
 | 后台入口 | **活动管理 > 账号绑定奖励** |

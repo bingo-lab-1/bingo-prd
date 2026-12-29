@@ -5,7 +5,6 @@
 | 项目 | 内容 |
 | --- | --- |
 | 文档状态 | 已定稿 |
-| 文档负责人 | @Valliam |
 | Jira | [KAN-1522](https://bingobox.atlassian.net/browse/KAN-1522) |
 | 玩家端入口 | 充值页 `/account/deposit`、链上充值页 `/account/deposit/crypto`；页头余额旁的充值按钮、账户页钱包区的 **Deposit**，以及首页、活动和游戏中的充值入口，见[页面与入口](#页面与入口) |
 | 后台入口 | **财务管理 > 充值管理 > 充值订单**、**财务管理 > 充值管理 > 充值商品与赠送** |

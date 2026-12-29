@@ -5,7 +5,6 @@
 | 项目 | 内容 |
 | --- | --- |
 | 文档状态 | 已定稿 |
-| 文档负责人 | @Valliam |
 | Jira | 无 |
 | 玩家端入口 | `/invite-chest`（含 `/invite-chest/friends`、`/invite-chest/rewards`、`/invite-chest/rules`）；侧边栏的 **Invite & Earn**；账户中心、游戏列表页和首页的邀请宝箱入口；首页轮播图、浮窗区、活动入口和 Promotions 页中跳转活动为邀请宝箱的入口 |
 | 后台入口 | **活动管理 > 邀请宝箱** |
