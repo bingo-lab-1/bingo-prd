@@ -111,7 +111,7 @@
 | --- | --- | --- | --- | --- |
 | **档位** | 从 1 开始的序号，系统按行的顺序编号 | 无 | 无 | 不能编辑 |
 | **净亏损门槛（USD）** | 期间净亏损大于或等于这个金额时达到这一档 | 是 | 无 | 大于 0，小数位数不超过 USD 的金额小数位；须大于上一档，否则提示“第 {n} 档的净亏损门槛须大于上一档” |
-| **补偿比例（%）** | 达到这一档时，补偿占全部净亏损的比例 | 是 | 无 | 大于 0 且不超过 100，最多 2 位小数；须不低于上一档，否则提示“第 {n} 档的补偿比例须不低于上一档” |
+| **补偿比例（%）** | 达到这一档时，补偿占全部净亏损的比例 | 是 | 无 | 大于 0 且不超过 100，最多 2 位小数；须大于或等于上一档，否则提示“第 {n} 档的补偿比例须大于或等于上一档” |
 | **操作** | **删除** 去掉这一行，后面的档位重新编号 | 无 | 无 | 无 |
 
 档位表的规则如下：
@@ -139,7 +139,7 @@
 2. 系统再次校验，遇到第一个不通过的条件即拒绝，在表单上方显示提示，运营的输入保留：
    1. 运营没有“保存亏损补偿配置”权限：“无权执行亏损补偿操作”。
    2. 页面打开后其他运营保存或启停过此运营商的配置：“配置已变化，请重新加载后核对”，旁边显示 **放弃修改并重新加载**，点击后表单换成最新配置。
-   3. USD 的状态不是“正常”：“奖励币种 USD 未开通或已停用”。页面打开时已是这个状态的，**保存** 不可点击，下方显示“奖励币种 USD 未开通或已停用，暂时无法保存”。
+   3. USD 的状态不是“正常”：“奖励币种 USD 未开通或已停用”。页面打开时已是这个状态的，**保存** 不可点击，下方显示“奖励币种 USD 未开通或已停用，启用后才能保存”。
    4. 字段不符合 R1 或 R2：提示同字段表。
    5. 所选标签的状态不再是“启用”，或所选渠道已停用、不属于此运营商：“标签或渠道已失效，请重新选择”。
 3. 保存成功后提示“配置已保存，立即生效”，活动的启停状态不变。
@@ -151,7 +151,7 @@
 
 | 操作 | 标题 | 说明 |
 | --- | --- | --- |
-| 启用 | “启用活动” | “立即生效：今天和本周从期初起的净亏损都计入，期间结束后结算。” |
+| 启用 | “启用活动” | “立即生效：今天和本周已产生的净亏损也会计入，期间结束后结算。” |
 | 停用 | “停用活动” | “立即生效：今天和本周不再结算；已生成的补偿仍可在截止前领取。” |
 
 - 页面有未保存的修改时，确认框的说明后追加“未保存的修改不会生效。”；启停后这些输入仍保留。
@@ -309,9 +309,9 @@
 
 各档比例的规则如下：
 
-- 比例表按当前配置显示，日补偿的标题为“Daily rates”，周补偿的标题为“Weekly rates”，标题右侧为“One reward per period”。列为“Net loss”和“You get back”，每行为“{threshold} or more”和“{rate}%”。
+- 比例表按当前配置显示，日补偿的标题为“Daily rates”，周补偿的标题为“Weekly rates”，标题右侧分别为“One reward per day”和“One reward per week”。列为“Net loss”和“You get back”，每行为“{threshold} or more”和“{rate}%”。
 - 玩家当天或当周至今的净亏损（R4）达到档位时，最高达到的一档标记“Current”。期间结束前这个标记随输赢变化，补偿以结算结果为准。
-- 比例表下方说明为“Only losses from deposited funds count.”和“Highest eligible rate applies to the full net loss.”。
+- 比例表下方说明为“Only losses from deposited funds count.”和“The highest rate you reach applies to your full net loss.”。
 - 页面不提示离下一档还差多少，不引导玩家增加亏损。
 - 玩家所属的渠道或标签不符合参与范围时，比例表上方显示“You do not meet the participation requirements.”，比例表不标记“Current”。标签按玩家当前所属的判断，正在重新计算时与结算一样按重新计算前的成员判断（R5）。
 
@@ -371,7 +371,7 @@
 | **达到档位**、**净亏损门槛（USD）**、**补偿比例** | 结算时达到的档位和它的配置 |
 | **打码倍数** | 结算时的打码倍数 |
 | **应发金额（USD）**、**实际到账（USD）** | 结算时计算的补偿和计入彩金的金额 |
-| **开放时间**、**截止时间**、**领取时间**、**到账时间** | 见 R6、R7 |
+| **开放领取时间**、**领取截止时间**、**领取时间**、**到账时间** | 见 R6、R7 |
 | **账变 ID**、**打码任务 ID** | 可复制 |
 
 ## 交互与界面
@@ -413,7 +413,7 @@ stateDiagram-v2
 | 状态 | 出现条件 | 界面表现 |
 | --- | --- | --- |
 | 加载中 | 正在确认账号或读取数据 | 骨架屏 |
-| 未登录 | 游客账号创建失败 | “Please log in to continue.”和 **Log In** |
+| 未登录 | 游客账号创建失败 | “Log in to see your lossback.”和 **Log In** |
 | 读取失败 | 第一次读取数据失败 | “Lossback could not be loaded. Please try again.”和 **Retry** |
 | 没有补偿 | 没有待开放、可领取和处理中的补偿 | 不显示可领取区域，其他内容照常显示 |
 | 有可领取的补偿 | 至少一份补偿可领取 | 补偿卡片和 **Claim {amount}**，页签上显示份数 |
@@ -442,16 +442,16 @@ stateDiagram-v2
 | 领取按钮 | “Claim” | 其余补偿，待开放时不可点击 |
 | 领取按钮 | “Processing…” | 提交期间和领取处理中 |
 | 到账提示 | 带对勾的“{amount} credited to your bonus balance” | 领取到账 |
-| 比例表标题 | “Daily rates”“Weekly rates”“One reward per period” | 这种补偿有档位 |
+| 比例表标题 | “Daily rates”和“One reward per day”；“Weekly rates”和“One reward per week” | 这种补偿有档位 |
 | 比例表列名 | “Net loss”“You get back” | 同上 |
 | 比例表内容 | “{threshold} or more”“{rate}%” | 每一档 |
 | 当前档位 | “Current” | 至今的净亏损最高达到的一档 |
-| 比例表说明 | “Only losses from deposited funds count.”“Highest eligible rate applies to the full net loss.” | 这种补偿有档位 |
+| 比例表说明 | “Only losses from deposited funds count.”“The highest rate you reach applies to your full net loss.” | 这种补偿有档位 |
 | 底部入口 | “Rules”“Contact support” | 始终 |
 | 参与范围提示 | “You do not meet the participation requirements.” | 不符合参与范围 |
 | 停用提示 | “This activity is currently closed.” | 活动停用或没有配置 |
 | 读取失败 | “Lossback could not be loaded. Please try again.”“Retry” | 读取失败 |
-| 未登录 | “Please log in to continue.”“Log In” | 游客账号创建失败 |
+| 未登录 | “Log in to see your lossback.”“Log In” | 游客账号创建失败 |
 | 领取被拒绝 | 见 R7 | 领取被拒绝或网络中断 |
 
 ## 问题与结论
