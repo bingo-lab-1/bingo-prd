@@ -5,7 +5,6 @@
 | 项目 | 内容 |
 | --- | --- |
 | 文档状态 | 已定稿 |
-| 文档负责人 | @Valliam |
 | Jira | 无 |
 | 玩家端入口 | 排行榜页 `/bet-ranking`；底部导航栏的 **Rankings**（`/tabs/bet-ranking`）；侧边栏 **Casino** 分组的 **Leaderboard**；首页轮播图、浮窗区、活动入口和 Promotions 页中跳转活动为排行榜活动的入口；原创游戏页下方的 **Leaderboard** 页签 |
 | 后台入口 | **活动管理 > 排行榜活动** |

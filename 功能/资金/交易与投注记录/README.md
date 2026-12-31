@@ -5,7 +5,6 @@
 | 项目 | 内容 |
 | --- | --- |
 | 文档状态 | 已定稿 |
-| 文档负责人 | @Valliam |
 | Jira | 无 |
 | 玩家端入口 | 交易记录页 `/account/history`：账户页的 **History** 和“Withdrawal in review”，充值页、提现页页头的 **History**；投注记录页 `/account/bet-records`：账户页的 **Record**；统计页 `/account/statistics`：账户页的 **Statistics** |
 | 后台入口 | **会员管理 > 账变记录**；**会员管理 > 投注明细** |

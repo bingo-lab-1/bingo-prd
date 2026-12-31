@@ -5,7 +5,6 @@
 | 项目 | 内容 |
 | --- | --- |
 | 文档状态 | 已定稿 |
-| 文档负责人 | @Valliam |
 | Jira | 无 |
 | 玩家端入口 | 使用主布局的页面：页头、底部导航栏、网站页脚，以及按 Ctrl+B 或 ⌘+B 打开的侧边栏；条款与条件页 `/docs/teams-and-conditions` 和隐私政策页 `/docs/privacy-policy`（注册页和安装页的链接）；负责任博彩页 `/docs/responsible-gambling`（没有入口）；404 页面和出错页面 |
 | 后台入口 | 无；Logo 和网站名称见[网站信息](../网站信息/README.md) |

@@ -5,7 +5,6 @@
 | 项目 | 内容 |
 | --- | --- |
 | 文档状态 | 已定稿 |
-| 文档负责人 | @Valliam |
 | Jira | 无 |
 | 玩家端入口 | `/pdd-spin`（含 `/pdd-spin/rules`）和 `/tabs/pdd-spin`；侧边栏 **Casino** 分组的 **Spin & Invite**；底部导航栏的 **Invite Spin**；账户中心的拼多多活动图片入口；首页轮播图、浮窗区、活动入口和 Promotions 页中跳转活动为拼多多活动的入口；拼多多活动弹窗的 **Spin now** |
 | 后台入口 | **活动管理 > 拼多多活动** |
