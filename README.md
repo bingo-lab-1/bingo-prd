@@ -69,6 +69,7 @@
 | [红包雨](功能/活动/红包雨/README.md) | `/red-packet-rain` | **活动管理 > 充值活动配置 > 红包雨** |
 | [刮刮乐](功能/活动/刮刮乐/README.md) | `/scratch-card` | **活动管理 > 充值活动配置 > 刮刮乐** |
 | [兑换码](功能/活动/兑换码/README.md) | `/redemption-code` | **活动管理 > 兑换码管理** |
+| [待领奖励中心](功能/活动/待领奖励中心/README.md)（未实现） | 首页余额旁的礼物图标、`/rewards-center` | 无 |
 | [奖励记录](功能/活动/奖励记录/README.md) | `/account/rewards` | 无 |
 
 ### 代理与推广
