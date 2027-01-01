@@ -8,7 +8,7 @@
 | Jira | 无 |
 | 玩家端入口 | 交易记录页 `/account/history`：账户页的 **History** 和“Withdrawal in review”，充值页、提现页页头的 **History**；投注记录页 `/account/bet-records`：账户页的 **Record**；统计页 `/account/statistics`：账户页的 **Statistics** |
 | 后台入口 | **会员管理 > 账变记录**；**会员管理 > 投注明细** |
-| 核对基线 | 2026-12-07；玩家端 feat/us-ui-dev@d72303c4；后台 main@4f3282ef；后端 main@7a0979b6 |
+| 核对基线 | 2026-12-07；玩家端 feat/us-ui-dev@d72303c4；后台 main@4f3282ef；后端 main@7a0979b6。累充活动（KAN-1493）和亏损补偿（KAN-1393）的奖励名称于 2027-01-01 按玩家端 feat/us-ui-dev@c834666d 核对 |
 
 ## 目标
 
@@ -111,6 +111,8 @@
 | [注册送好礼](../../活动/注册送好礼/README.md) | “Welcome Gift” |
 | 充值赠送，见[充值](../充值/README.md) | “Deposit bonus” |
 | [破产补助](../../活动/破产补助/README.md) | “Deposit Aid” |
+| [累充活动](../../活动/累充活动/README.md) | “Deposit Milestones” |
+| [亏损补偿](../../活动/亏损补偿/README.md) | “Lossback” |
 | [每日挑战](../../活动/每日挑战/README.md) | “Daily Challenge” |
 | [每日签到](../../活动/每日签到/README.md) | “Daily Check-in” |
 | [七日奖励](../../活动/七日奖励/README.md) | “7-Day Rewards” |
